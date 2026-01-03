@@ -10,7 +10,7 @@ uniform float u_time;
 #define WHITE         vec3(1.00, 1.00, 1.00)
 #define GREY          vec3(0.52, 0.50, 0.47)
 #define YELLOW        vec3(0.96, 0.87, 0.58)
-// #define GREY          vec3(0.21, 0.21, 0.21)
+// #define GREY         vec3(0.21, 0.21, 0.21)
 
 #include "../lygia/sdf/circleSDF.glsl";
 #include "../lygia/sdf/rectSDF.glsl";

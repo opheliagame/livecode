@@ -1,4 +1,3 @@
-#version 330
 #ifdef GL_ES
 precision mediump float;
 #endif
@@ -30,7 +29,7 @@ uniform float u_time;
 #include "./lib.frag";
 
 
-float[] time_sig = {
+float time_sig = []{
   0.0, 0.4, 0.8, 1.0, 
 };
 

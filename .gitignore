@@ -6,3 +6,4 @@ events/
 curriculum/
 .vscode/
 nooks/inspo/
+.DS_Store

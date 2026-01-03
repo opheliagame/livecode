@@ -1,0 +1,21 @@
+
+t << time * 0.5;
+
+res << 6;
+v << spr [res, res*2, res*0.5] (osc 0.1);
+x << ((fx * v) - floor (fx * v)) / (1);
+y << ((fy * v) - floor (fy * v)) / (1);
+
+
+fit 1 $
+setfxy [x, fy*v] $
+move [0.5, 0.5] $
+circle (0) 1 * 0.9 >> add;
+
+fb * 0.92 >> add;
+
+
+
+  
+-- circle [0, (floor (fx*2)/2)] 0.2 >> add;
+-- circle [fract (fx*9) * sign (fx), 0] 0.2 >> add;

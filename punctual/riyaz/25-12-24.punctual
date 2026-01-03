@@ -1,0 +1,22 @@
+t << time * 0.1;
+
+-- star sdf
+stx << fx*2; sty << fy*2;
+v << 6; a << atan [sty/stx] / (pi*2); seg << a * v*pi* sin t ;
+a << ((floor seg + 0.5)/(v) + (spr [0.5, 1.0] (fract seg))) * pi*2;
+star << fit 1 $
+smoothstep [0.5, 0.51] (abs ((cos a) * stx + (sin a) * sty));
+outline << spr [abs $ osc 1 * 0.1, 1.0] star * 0.3;
+
+-- col and modulation
+r << osc $ a * 0.01;
+col << [osc $ a * 0.01, osc $ a*fx * 0.4, osc $ a * 0.02];
+md << (spr [fx, fy] (floor $ ((fx + t*2) * 12)));
+
+
+fit 1 $
+tile [1 + spr [osc 2 * 4, sin 3 * 3, sin 4 * 4] (seq [fr, fr, ft])] $
+spin (t + spr [0.1, 0.2, 0.5] (osc md)) $
+outline * col >> add; 
+
+fb * 0.95 >> add;

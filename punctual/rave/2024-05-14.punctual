@@ -30,4 +30,4 @@ move [flx*yres*0.01 + t, 0] $
 tile [1, yres] $
 -- tile [(min yres frx)+1, yres] $
 -- move [fly*0.1 + etime*0.01, 0] $
-hline x (px*6*yres + abs(sin(cps))*amp) >> video <> 4;
+hline x (px*6*yres + abs(sin(cps))*amp) >> add <> 4;
