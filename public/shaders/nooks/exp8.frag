@@ -56,7 +56,7 @@ void main() {
   float balfront = fill(rectSDF(st1 + offset, vec2(0.5)), 1.0, 0.01);
   vec2 st1_flip = wallst(vec2(1.0 - st.x, 1.0 - st.y), wall, vec2(1.0), 1.0);
   float balflip = fill(rectSDF(st1_flip + vec2(0.0, -0.0075), vec2(0.5)), 1.0, 0.01);
-  float common = balfront * balflip;
+  float commonwin = balfront * balflip;
 
   float boundary = step(wall.x, st.x);
   float boundary1 = step(1.0 - wall.x, st.x);
@@ -65,7 +65,7 @@ void main() {
   float win3 = fill(rectSDF((st2) + offset * 0.5 - rightoff, vec2(0.35, 0.3)), 1.0, 0.01);
   float win4 = fill(rectSDF(st2 + offset * 0.5 + leftoff, vec2(0.075, 0.3)), 1.0, 0.01);
   float win = win1 + win2;
-  float top = balflip - common;
+  float top = balflip - commonwin;
 
   float bottom1 = fill(rectSDF(st1 + offset + vec2(0.0, 0.25 * 0.8), vec2(0.5, 0.2 * 0.5)), 1.0, 0.001);
   float bottom2 = fill(rectSDF(st1 + offset + vec2(0.0, 0.25 * 0.5), vec2(0.5, 0.2 * 0.5)), 1.0, 0.001);
