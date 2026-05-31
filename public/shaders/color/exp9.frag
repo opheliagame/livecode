@@ -45,7 +45,7 @@ float circ(vec2 st, float s, float r) {
   // float mod1 = random(cols) == 0.0 ? 0.5 : random(fract(grid));
 
   vec2 pos = vec2((cnoise(vec2(grid) + s + t)));
-  float c1 = fill(circleSDF(fract(grid), vec2(0.5)), 0.3, random(s));
+  float c1 = fill(circleSDF(fract(grid) + vec2(0.5)), 0.3, random(s));
   // return fract(grid.y);
   return c1;
 }
