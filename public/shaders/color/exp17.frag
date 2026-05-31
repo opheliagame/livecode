@@ -32,7 +32,7 @@ void main() {
   float n = cnoise(vec2(st.x * 1.2, st.y * (st.y) * 4.0) *
         pow((st.y), 1.0) * 10.0);
   // n += cnoise(vec2(n, st.y)+ vec2(t, 0.0));
-  float sun = circleSDF(st, vec2(0.8, (sin(t * 0.8)) + 0.8));
+  float sun = circleSDF(st + vec2(0.8, (sin(t * 0.8)) + 0.8));
 
   float mod3 = cnoise(st.xx * 2.0 * (st.y) * 10.0 + t * 2.0 + n) / 10.0;
   float mod4 = cnoise(vec2(n * 0.2));
