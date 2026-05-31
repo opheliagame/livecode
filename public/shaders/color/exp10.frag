@@ -43,9 +43,9 @@ vec4 circ(vec2 st, float s, float r) {
 
   float mod3 = abs(sin(t / 5.0)) * 0.25;
   mod3 = 0.0;
-  float c1 = fill(circleSDF(fract(grid), vec2(0.5)), 0.25 + mod3, 0.1);
+  float c1 = fill(circleSDF(fract(grid)), 0.25 + mod3, 0.1);
   vec2 mod_st = rotate(fract(grid), t + random(s), vec2(0.5));
-  float c2 = fill(circleSDF(fract(mod_st), vec2(0.5 - 0.025, 0.5 + 0.025)), 0.2 + mod3, 0.3);
+  float c2 = fill(circleSDF(fract(mod_st) + vec2(0.5 - 0.025, 0.5 + 0.025)), 0.2 + mod3, 0.3);
 
   float n = cnoise(vec2(grid * 2.0) + t);
 
