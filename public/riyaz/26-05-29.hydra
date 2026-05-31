@@ -1,0 +1,61 @@
+
+// this might break but ofc everything in life does 
+// and that's fine 
+// i guess this is a good end, stopping here 
+// byeeeee
+
+s0.initCam()
+s1.initVideo("http://192.168.1.18:3923/public/20250930_001516_745.mp4")
+
+s2.initScreen()
+
+src(s0).blend(src(s1).invert()).out(o1)
+
+
+src(s1)
+//.scrollX([0.2, -0.2].fast((Math.random() * -4)))
+//.thresh(Math.sin(0.1), 0.2)
+.posterize( [osc([1, 2]), 0.1] , 1)
+.modulate(
+  src(o1)
+       //.scrollX([-0.2, 0.2].smooth(2))
+       //.invert()
+       .posterize([-10, -120, -30], -200)
+//       ,0.5
+ //,[0,0.25,0.5,0.75,1]
+       //,Math.random()*2
+      )
+.blend(src(s2).thresh(0.1, -1), 0.5)
+.out(o0)
+
+——
+
+
+
+// this might break but ofc everything in life does 
+// and that's fine 
+
+
+s0.initCam()
+
+s1.initVideo("http://192.168.1.18:3923/public/20250930_001516_745.mp4")
+
+s2.initScreen()
+
+s1.blend(src(s0), 0.5).out(o1)
+
+src(o1)
+.scrollX([-0.2, 0.2].fast(Math.floor(Math.random() * 4)))
+//.thresh(Math.sin(0.1), 0.2)
+.posterize( [Math.random()*3, Math.random()*5, Math.random()*3] , 0.9 )
+.modulate(
+  src(s1)
+       //.scrollX([-0.2, 0.2].smooth(2))
+       .invert()
+       //.posterize([1, 2, 3], 0.2)
+//       ,0.5
+ //,[0,0.25,0.5,0.75,1]
+       //,Math.random()*2
+      )
+.blend(src(s2).thresh(0.2, 0), 0.1)
+.out(o0)

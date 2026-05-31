@@ -1,0 +1,22 @@
+-- https://freesound.org/people/JanRou/sounds/802233/
+rand x = sin(10000000* x);
+frxy x y res = [(x * res/2) - floor (x*res/2 + 0.5), (y * res/2) - floor (y*res/2 + 0.5)];
+pixelate r x = setfxy ((floor (fxy*r)+0.5)/r) x;
+
+
+t << time * 0.05;
+
+
+res << floor $ rand (abs $ sin $ seq [fy, fx] + t) * 20;
+s << frxy (fx*res) (fy*res) (1.5 * (cos $ res + t));
+
+
+spin (cos $ fy * 6 + t + fy*ihi*10) $
+fit 1 $ mono $
+-- tile [8 * (floor $ abs $ cos fx*10)] $
+tile s $
+spin (t) $
+vline 0 0.05 >> add <> 2;
+
+fb * 0.96 >> add;
+

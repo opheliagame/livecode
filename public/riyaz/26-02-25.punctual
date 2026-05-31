@@ -1,0 +1,18 @@
+-- hi, here for a short time,
+-- just playing a bit before going
+-- to bed
+
+-- thats all for today <3 night <3
+
+
+t << time * [seq [4, 1, 2], seq [0.5, 0.1, 0.2]];
+col << unipolar $ [cos $ 0.2+fx*2+t, tan $ 0.3+fy*1.2+t, cos $ 0.4+t, 1];
+
+
+tile [unipolar $ cos $ 2 + t*0.1] $
+move [sin $ fx + t, sin $ fx*2 + t] $
+tile [seq [4, 4, 4, 2, 2, 2, 3, 3, 3] ] $
+gatep 0.9 $
+hline 0 ((unipolar $ sin fx)*0.1) * col * 1 >> blend;
+
+ (fb * 0.96) >> add;

@@ -1,0 +1,34 @@
+{
+  "name": "shader-practice",
+  "version": "1.0.0",
+  "description": "",
+  "homepage": "https://github.com/opheliagame/shader-practice#readme",
+  "bugs": {
+    "url": "https://github.com/opheliagame/shader-practice/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/opheliagame/shader-practice.git"
+  },
+  "license": "ISC",
+  "author": "",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "generate": "node scripts/generate_json_data.js",
+    "screenshots": "node scripts/generate_screenshots_with_three.js"
+  },
+  "dependencies": {
+    "canvas": "^3.2.1",
+    "gl": "^8.1.6",
+    "puppeteer": "^24.37.5",
+    "three": "^0.182.0",
+    "vite-plugin-glsl": "^1.5.5"
+  },
+  "devDependencies": {
+    "vite": "^7.3.1"
+  }
+}
