@@ -11,13 +11,13 @@ uniform float u_time;
 #include "lygia/space/ratio.glsl";
 #include "lygia/sdf/rectSDF.glsl";
 #include "lygia/draw/fill.glsl";
-#include "lygia/draw/aastep.glsl";
+#include "lygia/math/aastep.glsl";
 #include "lygia/generative/random.glsl";
 #include "lygia/generative/fbm.glsl";
 #include "lygia/generative/cnoise.glsl";
 #include "lygia/math/map.glsl";
 
-#include "../utils/utils.glsl";
+// #include "../utils/utils.glsl";
 
 void main() {
   vec2 st = gl_FragCoord.xy / u_resolution.xy;
