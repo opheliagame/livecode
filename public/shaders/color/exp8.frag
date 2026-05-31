@@ -14,7 +14,7 @@ uniform float u_time;
 #include "lygia/space/rotateY.glsl";
 #include "lygia/space/rotateX.glsl";
 #include "lygia/space/rotateZ.glsl";
-#include "lygia/draw/aastep.glsl";
+#include "lygia/math/aastep.glsl";
 #include "lygia/draw/fill.glsl";
 #include "lygia/draw/rect.glsl";
 #include "lygia/sdf/rectSDF.glsl";
