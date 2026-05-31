@@ -11,7 +11,7 @@ uniform float u_time;
 #define WHITE    vec3(1.0, 1.0, 1.0)
 
 #include "lygia/space/rotate.glsl";
-#include "lygia/draw/aastep.glsl";
+#include "lygia/math/aastep.glsl";
 #include "lygia/generative/random.glsl";
 #include "lygia/generative/cnoise.glsl";
 
