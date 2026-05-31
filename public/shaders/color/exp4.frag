@@ -11,7 +11,7 @@ uniform float u_time;
 #include "lygia/sdf/rectSDF.glsl";
 #include "lygia/draw/rect.glsl";
 #include "lygia/draw/fill.glsl";
-#include "lygia/draw/aastep.glsl";
+#include "lygia/math/aastep.glsl";
 #include "lygia/animation/easing.glsl";
 
 float gate(in vec2 st, float size, float i) {
