@@ -28,7 +28,7 @@ uniform float u_time;
 #include "lygia/space/ratio.glsl";
 #include "lygia/generative/random.glsl";
 #include "lygia/generative/cnoise.glsl";
-#include "lygia/draw/aastep.glsl";
+#include "lygia/math/aastep.glsl";
 
 float msmooth(float v, float s) {
   return smoothstep(v - 0.003, v + 0.003, s);
