@@ -12,7 +12,7 @@ uniform float u_time;
 
 #include "lygia/generative/random.glsl";
 #include "lygia/generative/cnoise.glsl";
-#include "lygia/draw/aastep.glsl";
+#include "lygia/math/aastep.glsl";
 #include "lygia/space/ratio.glsl";
 
 float aafract(float x) { // --- antialiased fract
