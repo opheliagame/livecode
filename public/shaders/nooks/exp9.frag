@@ -93,7 +93,7 @@ void main() {
   // c = mix(c, BLACK, line);
   float s1 = fill(starSDF(st, 8, 0.31), 0.7, 0.01);
 
-  vec2 mod_st = st * 4 - 2;
+  vec2 mod_st = st * 4.0 - 2.0;
   c = mix(c, BLACK, s1);
   // c = mix(c, RED, s4);
 
