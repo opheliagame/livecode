@@ -40,11 +40,11 @@ float balcony(vec2 st, vec2 wall, vec2 size) {
   // return WHITE*winfront + RED*winflip;
   vec2 shadow = fract(st * size);
   // return winfront*(shadow.x) + (winflip-winflip*winfront)*shadow.x;
-  float common = winfront * winflip;
+  float commonwin = winfront * winflip;
   float sides = (winfront - (winin1 + winin2));
-  float full = (winfront + winflip - common);
-  float top = (winflip - common);
-  float bottom = winfront - common;
+  float full = (winfront + winflip - commonwin);
+  float top = (winflip - commonwin);
+  float bottom = winfront - commonwin;
   float window = bottom;
   float rand_mod = random(floor(st1)) < 0.5 ? 0.0 : 1.0;
   return window;
@@ -82,11 +82,11 @@ void main() {
   // return WHITE*winfront + RED*winflip;
   vec2 shadow = fract(st * size);
   // return winfront*(shadow.x) + (winflip-winflip*winfront)*shadow.x;
-  float common = winfront * winflip;
+  float commonwin = winfront * winflip;
   float sides = (winfront - (winin1 + winin2));
-  float full = (winfront + winflip - common);
-  float top = (winflip - common);
-  float bottom = winfront - common;
+  float full = (winfront + winflip - commonwin);
+  float top = (winflip - commonwin);
+  float bottom = winfront - commonwin;
   float window = bottom;
   // float rand_mod = random(floor(st1)) < 0.5 ? 0.0 : 1.0;
 
@@ -121,7 +121,7 @@ void main() {
   // c = mix(c, GREY*0.3, btop*(1.0-shadow2*0.2));
   // c = mix(c, GREY*0.8, building_x_mod.x*building.x);
   c = mix(c, WHITE, top * (1.0 - shadow1));
-  c = mix(c, WHITE * 0.6, common * shadow2);
+  c = mix(c, WHITE * 0.6, commonwin * shadow2);
   c = mix(c, WHITE, bottom * shadow1 * shadow2);
   c = mix(c, BLACK, sides);
   // c = mix(c, WHITE, shadow1);
