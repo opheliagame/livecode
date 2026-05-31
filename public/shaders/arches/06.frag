@@ -75,14 +75,14 @@ vec3 rcolor(float n) {
   return vec3(gnoise(n), gnoise((n) * 10.0), gnoise(sin(n) * 10.0));
 }
 
-float beat[] = {
+float beat[6] = float[](
     0.0,
     0.0625,
     0.125,
     0.25,
     0.75,
     1.0
-  };
+);
 
 void main() {
   vec2 st = gl_FragCoord.st / u_resolution.xy;
@@ -102,8 +102,8 @@ void main() {
   float n = cnoise(floor(st * 1.0) + grid + floor(u_time * off));
 
   int oindex = int(mod(floor(t), 6.0));
-  int iindex = int(mod(fract(t), oindex));
-  float b = mod(floor(t), oindex) == 0.0 ? beat[oindex] : 0.0;
+  int iindex = int(mod(fract(t), float(oindex)));
+  float b = mod(floor(t), float(oindex)) == 0.0 ? beat[oindex] : 0.0;
   // float b = 2.0;
 
   float n1 = cnoise(floor(st * 6.0) + t * 0.1) * 2.0 + 5.0;
