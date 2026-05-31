@@ -5,12 +5,16 @@ precision mediump float;
 uniform vec2 u_resolution;
 uniform float u_time;
 
+#define TAU 6.2831853071795864769252867665590
+
+
 #include "lygia/sdf/circleSDF.glsl";
 #include "lygia/generative/cnoise.glsl";
 #include "lygia/generative/snoise.glsl";
 #include "lygia/generative/random.glsl";
 #include "lygia/color/hueShift.glsl";
 #include "lygia/space/cart2polar.glsl";
+
 
 /* Color palette */
 #define BLACK           vec3(0.0, 0.0, 0.0)
@@ -50,7 +54,7 @@ void main() {
 
   vec2 loc = vec2(random(floor(st.x) + floor(u_time)), random(floor(st.y) + floor(u_time)));
   vec2 space = vec2(aafract(st.x * 5.0), aafract(st.y * 5.0));
-  float circ = circleSDF(smoothstep(0.0, 1.0, space), smoothstep(0.0, 1.0, vec2(aafract(g.x), aafract(g.y))));
+  float circ = circleSDF(smoothstep(0.0, 1.0, space) + smoothstep(0.0, 1.0, vec2(aafract(g.x), aafract(g.y))));
   float c1 = 1.0 - smoothstep(0.2, 0.8, circ * 0.5);
   float c2 = 1.0 - smoothstep(0.2, 0.8, circ * 2.0);
   // circ += cnoise(vec2(st) + u_time);
