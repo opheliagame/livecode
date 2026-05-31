@@ -31,9 +31,9 @@ float getDoor(vec2 mod_st, vec2 dsize, float blur) {
   diffy = 0.5 - dsize.y;
   float diffx = (dsize.x);
   float sdf1 = rectSDF(mod_st + vec2(0.0, diffy), dsize);
-  float sdf2 = circleSDF(mod_st + vec2(0.0, diffy),
+  float sdf2 = circleSDF(mod_st + vec2(0.0, diffy)
       // vec2(0.5, (1.0-dsize.y)/2.0));
-      vec2(0.5, 0.5 + dsize.y / 2.0));
+      + vec2(0.5, 0.5 + dsize.y / 2.0));
   float sdf = sdf1 + sdf2;
   float door1 = fill(sdf1, 1.0, blur * 5.0);
   float door2 = fill(sdf2, dsize.x, blur);
