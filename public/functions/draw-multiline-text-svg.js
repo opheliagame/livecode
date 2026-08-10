@@ -29,7 +29,7 @@ op.setText = (lines) => {
   </svg>`;
   const blob = new Blob([svg], { type: "image/svg+xml" });
   const url = URL.createObjectURL(blob);
-  if (currentUrl) URL.revokeObjectURL(currentUrl);
+  if (op.currentUrl) URL.revokeObjectURL(op.currentUrl);
   op.currentUrl = url;
   s0.initImage(url);
 };
