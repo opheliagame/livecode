@@ -31,5 +31,4 @@ op.setText = (lines) => {
   const url = URL.createObjectURL(blob);
   if (op.currentUrl) URL.revokeObjectURL(op.currentUrl);
   op.currentUrl = url;
-  s0.initImage(url);
 };
