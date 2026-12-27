@@ -1,0 +1,48 @@
+
+
+// ophelia doing visuals, if anyone else wants to jump in feel free to!!
+
+// websockets from chataigne
+// dont know if it works for everyone tho
+// looks like it is working for me, but not sure for everyone else
+let count = 0
+
+let oneminusone = -1
+
+sin = (x) => Math.sin(x)
+abs = (x) => Math.abs(x)
+shape(4)
+  .scrollX([0.25*-1,0.25])
+  .scrollY(1,() => oneminusone)
+  .mult(shape(2),[0,1])
+  .diff(
+    shape(100).scrollX([0.25,0.25*oneminusone]).scrollY(1,() => oneminusone*-1))
+  .repeat([6,2,4])
+  .modulate(
+    src(o0).modulate(osc(5,0.1,()=>oneminusone)),0.5)
+  .add(
+    src(o0).scrollY(1,0.000001)
+   .invert([1,0].fast(6))
+  )
+  .diff(
+    src(o0).scrollY(1,0.000001)
+   .invert([0,1].fast(6))
+  )
+  .invert([0,1].fast(2))
+  .out()
+
+
+
+
+const ws = new WebSocket('wss://localhost:8080')
+ws.onmessage = (event) => {
+  // from chataigne! Parse the incoming text into a number
+  const val = Number(event.data)
+  if (!isNaN(val)) {
+    oneminusone = val
+    count++
+  }
+}
+
+osc(40,0.18,0.5).rotate(()=>time*0.04).modulate(noise(), 0.02).out(o1)
+//src(o1).modulateRotate(o0, 0.01, 0.005).out()

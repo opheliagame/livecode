@@ -1,0 +1,29 @@
+// time to plug in cc magic! let me setup!
+await loadScript('https://cdn.jsdelivr.net/npm/hydra-midi@latest/dist/index.js')
+// Use midi messages from all channels of all inputs.
+await midi.start().show()
+
+ccr = (ch,r) => cc(ch).range(-r,r)
+
+s0.initCam()
+
+
+// hi guys! today we are exploring feedback dbbdbdbdbdbdbdbbd
+// this is the moment when we lose all texture, and this is kind of what i am trying today, to hold texture via feedback
+// its not easy!!!!
+
+// hhhmmmmm that was funnnn, gonna stop now! 
+
+src(s0)
+  //.invert()
+  .scrollX(  
+  () => Math.cos(time + (ccr(5,4)())) + (ccr(6,34)())
+  )
+//.diff(s0)
+//.modulate(src(s0))
+  //.colorama(2)
+  .modulateScale(noise(4, 0.05),  ccr(7,12))
+//.diff(s0)
+  .out()
+
+

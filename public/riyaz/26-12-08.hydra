@@ -1,0 +1,23 @@
+// jamming with four tet and radio channels 
+// okay stopping now ! 
+
+s0.initScreen()
+
+s1.initScreen()
+
+await loadScript('https://cdn.jsdelivr.net/npm/hydra-midi@latest/dist/index.js')
+await midi.start().show()
+ccr = (ch,r) => cc(ch).range(-r,r)
+
+t = time*0.1
+
+a = ccr(6,4)
+b = ccr(7,2)
+
+
+  src(s0)
+  .scrollY(() => a() ,  [1,0].fit(0.1,0.5).fast(  2 ))
+  //.modulate( src(s0).scrollY(1,[0,1].fit(0, a ).fast(2)))
+.modulate( src(s0).scrollX(() => 0.1, 0.1 ), 0.5)
+  //,() => ccr(7,1))
+.out()

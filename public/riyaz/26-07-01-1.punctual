@@ -1,0 +1,30 @@
+r << abs $ sin $ 100000 * 60;
+t << time * r * 0.1;
+
+cl << 
+ fract $ 
+abs $ [cos 1, cos 3, cos 6] *: 2
+ +: t*2  
+ *: (floor $ fr * 2) 
+;
+
+
+c1 << circle [0] [abs $ osc 0.1];
+c2 << circle [0] [abs $ osc 0.05];
+
+c << c1 - c2*0.1 + c1*c2;
+
+fit 1 $
+move [osc 0.01, osc $ 0.02*pi] $op
+spin [t] $
+spin [floor [fr * 4] * pi] $
+spin [t*(-1)] $
+setfxy [fr, ft*pi] $
+
+tile [4,2] $
+move [osc 0.05, 0] $
+spin [osc 0.1] $
+mono $ [c * cl * 0.6]  >> add;
+
+
+-- fb * 0.98 * cl * fract t >> add;

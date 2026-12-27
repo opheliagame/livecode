@@ -1,0 +1,28 @@
+
+background black
+move Math.cos(time*0.2)*1, 0, -1
+rotate 0, time / 10,0
+//rotate pi / 2, 0, 0
+scale Math.abs(Math.sin(time*0.1))*0.5+0.2
+noStroke
+animationStyle paintOver
+//animationStyle motionBlur
+//ambientLight 225
+ambientLight Math.abs(Math.sin(time*0.1))*255
+
+
+31 times with j
+	move 0, j*(1-2)*0.1+1, 0
+	2 times with i
+		rotate 0,(time*0.1),0
+		if (i+j)%2 == 0
+			image "http://192.168.1.18:3923/public/female-rage/female-rage-4.jpeg"
+		else 
+			image "http://192.168.1.18:3923/public/female-rage/female-rage-1.jpeg"
+		noStroke
+		stroke 255,0,0,10
+		if (i+j)%2 != 0
+			rect 1.8, 1.2
+		else
+			ball (j)*(1-0.94)
+		move -0.5,  i* -0.2, 0

@@ -1,0 +1,38 @@
+await loadScript("https://cdn.jsdelivr.net/gh/geikha/hyper-hydra@latest/hydra-src.js")
+await loadScript("https://cdn.jsdelivr.net/gh/geikha/hyper-hydra@latest/hydra-wrap.js")
+hydraWrap.setMirror()
+await loadScript("https://cdn.statically.io/gh/opheliagame/livecode@709eea9cfca2a1b4c279df6f7ba783747ff6b7ee/public/functions/draw-multiline-text-svg.js")
+index = 1
+wanttosay1 = [["IAM"], ["livecoding", "make"]]
+wanttosay2 = [Array(2).fill("human"), Array(2).fill("mistakes")]
+//setInterval(()=> {index = index % wanttosay1.length}, 1000)
+s0.initImage(op.svgTextUrl(wanttosay2[index], "system-ui"))
+s1.initImage(op.svgTextUrl(wanttosay1[index], "courier new"));
+a.setSmooth(0.8)
+bpm = 117/2 * 0.5
+
+
+
+// Hi from Algorave India! 
+// khoparzi on strudel (sound) , opheliagame on hydra (visuals)
+
+
+r = () => Math.random()  // random does awesome things as I am sure you might
+// have seen earlier today! 
+pi = Math.PI  // the wonderful PI!
+
+// black and white is a lil boring so going back to colors now
+
+
+src(s1).scrollX(0.5,-2).out(o2)
+
+osc([3,1,3].fit(1,3),[-0.2,0.2],[1,2])
+  .pixelate([2,5,10])
+  //.modulate(osc())
+  //.add(src(s1))
+  .blend(src(s0), () => Math.floor(Math.sin(time))) 
+  .blend(src(o2), () => Math.floor(Math.sin(time+Math.PI))) 
+  .invert()
+  .brightness(0.2)
+  .out(o0)
+

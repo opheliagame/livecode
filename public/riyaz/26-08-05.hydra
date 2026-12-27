@@ -1,0 +1,22 @@
+// You can either use `@latest` or load a specific version with, for example, `@0.4.3`.
+await loadScript('https://cdn.jsdelivr.net/npm/hydra-midi@latest/dist/index.js')
+
+// Use midi messages from all channels of all inputs.
+await midi.start({ channel: '*', input: '*' })
+// Show a small midi monitor (similar to hydra's `a.show()`).
+midi.show()
+
+
+s0.initCam()
+
+v =  cc(6).range(0,10) 
+
+r = Math.sin(Math.random()*2)
+
+src(s0)
+//.scale(1,-1,1,0.25,0.2)
+.repeat(-1,1)
+.scrollX(() => time * 0.1 * r * 12 )
+  .scrollX(  v )
+  .posterize(cc(5).range(0,Math.PI*2))
+  .out(o0)
