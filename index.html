@@ -2,23 +2,46 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Signal Garden</title>
-
-    <style>
-      #gallery {
-        display: grid;
-        grid-template-columns: repeat(15, 1fr);
-      }
-
-      #gallery img {
-        width: 100%;
-        height: 90%;
-      }
-    </style>
+    <link rel="stylesheet" href="/src/gallery.css" />
   </head>
   <body>
-    <h1>Signal Garden</h1>
-    <div id="gallery"></div>
+    <header class="site-header">
+      <span class="brand">Signal Garden</span>
+      <span class="header-note">An archive of visual experiments</span>
+    </header>
+
+    <main class="page-shell">
+      <section class="intro" aria-labelledby="page-title">
+        <div>
+          <p class="eyebrow">A living collection · shader studies</p>
+          <h1 id="page-title">A field of visual ideas.</h1>
+        </div>
+        <p class="intro-copy">
+          Small experiments, happy accidents, and patterns worth following.
+          Wander through and see what catches your eye.
+        </p>
+      </section>
+
+      <section aria-label="Shader collection">
+        <div class="collection-heading">
+          <span>Collected fragments</span>
+          <div class="collection-tools">
+            <span id="gallery-count"></span>
+            <div class="sort-controls" role="group" aria-label="Sort by creation date">
+              <button class="sort-button" type="button" data-sort-order="desc" aria-pressed="true">
+                Descending
+              </button>
+              <button class="sort-button" type="button" data-sort-order="asc" aria-pressed="false">
+                Ascending
+              </button>
+            </div>
+          </div>
+        </div>
+        <div id="gallery"></div>
+      </section>
+    </main>
 
     <script type="module" src="/src/gallery.js"></script>
   </body>

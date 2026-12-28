@@ -1,3 +1,4 @@
+import { execFileSync } from "node:child_process";
 import fs from "fs";
 import path from "path";
 
@@ -21,6 +22,24 @@ function walk(dir, fileList = []) {
   return fileList;
 }
 
+function getCreationDate(fullPath) {
+  const history = execFileSync(
+    "git",
+    ["log", "--follow", "--diff-filter=A", "--format=%cI", "--", fullPath],
+    { encoding: "utf8" },
+  )
+    .trim()
+    .split(/\r?\n/);
+  const creationDate = history.at(-1);
+  const timestamp = Date.parse(creationDate);
+
+  if (!creationDate || Number.isNaN(timestamp)) {
+    throw new Error(`Could not parse Git creation date for ${fullPath}`);
+  }
+
+  return new Date(timestamp).toISOString();
+}
+
 const shaderFiles = walk(shaderRoot);
 
 const data = shaderFiles.map((fullPath) => {
@@ -36,6 +55,7 @@ const data = shaderFiles.map((fullPath) => {
 
   return {
     title,
+    createdAt: getCreationDate(fullPath),
     file: relative.replace("shaders/", ""),
     path: relative,
     image: screenshotPath,

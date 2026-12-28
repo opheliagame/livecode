@@ -19,7 +19,7 @@
     "build": "vite build",
     "preview": "vite preview",
     "generate": "node scripts/generate_json_data.js",
-    "screenshots": "node scripts/generate_screenshots_with_three.js"
+    "screenshots": "node scripts/generate_screenshots.js"
   },
   "dependencies": {
     "canvas": "^3.2.1",
