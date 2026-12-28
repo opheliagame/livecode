@@ -1,0 +1,56 @@
+// ✨ music video with hydra series where i jam along to a song on hydra and turn it into a music video ✨
+
+// hyper-hydra
+await loadScript("https://cdn.jsdelivr.net/gh/geikha/hyper-hydra@latest/hydra-src.js")
+await loadScript("https://cdn.jsdelivr.net/gh/geikha/hyper-hydra@latest/hydra-wrap.js")
+await loadScript("https://cdn.jsdelivr.net/gh/geikha/hyper-hydra@latest/hydra-arithmetics.js")
+hydraWrap.setVoid()
+sin = (x) => Math.sin(x)
+cos = (x) => Math.cos(x)
+
+
+s1.initScreen() // qview
+
+let count = 0
+
+const ws = new WebSocket('ws://localhost:8080')
+ws.onmessage = (event) => {
+  // from chataigne! Parse the incoming text into a number
+  const val = Number(event.data)
+  if (!isNaN(val)) {
+    count = val
+  }
+}
+
+
+
+hydraWrap.setVoid()
+src(s1)
+.scrollX(() => sin(time*1))
+.scrollY(() => cos(time*1))
+.modulate(noise(0.01,[0.1,0.15].fast(0.0005).smooth(),1),2)
+//.scale([0.15].smooth())
+.scale([0.15,0.25].smooth())
+.diff(src(o1)
+      .thresh([0,0.5].smooth())
+      .invert([0,1].fast(0.05)))
+.out(o1)
+
+
+hydraWrap.setMirror()
+src(s1)
+.scrollX(0.1, () => count*0.8)
+//.repeatY([1,2])
+//.scale([1,0.8,0.75].smooth())
+//.modulateScale(src(o2).scale(()=>count*5),0.5)
+//.modulate(src(o0).modulate(osc([2,20].fast(0.05),0.1,2)),0.05)
+.modulateRepeat(src(o0).scale([0.5,1,2,3].fast(2).smooth()))
+//.scrollX(0.1, () => count*0.8)
+//.blend(src(s1),()=>sin(time*2)%1)
+//.diff(src(o1).invert([0,1].fast(0.05)))
+.out(o2)
+
+
+src(o2)
+//.mult(src(s1).scrollX(0.1, () => count*0.3),()=>sin(time*0.1)%1)
+.out()

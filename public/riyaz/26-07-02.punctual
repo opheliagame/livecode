@@ -1,0 +1,23 @@
+t << time * 0.1;
+i1 << img "https://party.opheliagame.xyz/public/textile-manufactures-of-india-vol1/1993_68_1_029.jpg" ;
+i2 << img "https://party.opheliagame.xyz/public/textile-manufactures-of-india-vol1/1993_68_1_034.jpg" ;
+
+
+i <<
+-- (rgbr i1) * (abs $ sin t) + (rgbr i2) * (abs $ sin $ t*0.1) 
+
+move [osc 0.1, 0] i1 + move [osc 0.1*(-1), 0] i2
+
+--+ (i1 - i2)
+; 
+
+
+-- wow what does seq even do... need to understand it better 
+
+
+
+move [t,0] $
+move [ fract $ (fx * 2) + (fy * 2) , 0] $
+tile [spr [3, 4] (cos $ ihi + t)] $ 
+fit 1 $
+gatep 0.2 (rgbr i) >> add;

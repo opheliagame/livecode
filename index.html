@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Signal Garden</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Chewy&family=DotGothic16&family=M+PLUS+Rounded+1c:wght@400;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/src/gallery.css" />
+  </head>
+  <body>
+    <!-- <header class="site-header">
+      <span class="brand">Signal Garden</span>
+      <span class="header-note">An archive of visual experiments</span>
+    </header> -->
+
+    <main class="page-shell">
+      <!-- <section class="intro" aria-labelledby="page-title">
+        <div>
+          <p class="eyebrow">A living collection · visual studies</p>
+          <h1 id="page-title">A field of visual ideas.</h1>
+        </div>
+        <p class="intro-copy">
+          Small experiments, happy accidents, and patterns worth following.
+          Wander through and see what catches your eye.
+        </p>
+      </section> -->
+
+      <section aria-label="Visual experiments collection">
+        <div class="collection-heading">
+          <!-- <span>Collected fragments</span> -->
+          <div class="collection-tools">
+            <span id="gallery-count"></span>
+            <div
+              class="sort-controls"
+              role="group"
+              aria-label="Sort by creation date"
+            >
+              <button
+                class="sort-button"
+                type="button"
+                data-sort-order="desc"
+                aria-pressed="true"
+              >
+                Descending
+              </button>
+              <button
+                class="sort-button"
+                type="button"
+                data-sort-order="asc"
+                aria-pressed="false"
+              >
+                Ascending
+              </button>
+            </div>
+            <div class="view-controls" role="group" aria-label="Gallery view">
+              <button
+                class="view-button"
+                type="button"
+                data-gallery-view="postcard"
+                aria-pressed="false"
+              >
+                Postcard
+              </button>
+              <button
+                class="view-button"
+                type="button"
+                data-gallery-view="icons"
+                aria-pressed="true"
+              >
+                Icons
+              </button>
+              <button
+                class="view-button"
+                type="button"
+                data-gallery-view="icons-2"
+                aria-pressed="false"
+              >
+                Icons 2
+              </button>
+              <button
+                class="view-button"
+                type="button"
+                data-gallery-view="folder"
+                aria-pressed="false"
+              >
+                Folder
+              </button>
+              <button
+                class="view-button"
+                type="button"
+                data-gallery-view="folder-2"
+                aria-pressed="false"
+              >
+                Folder 2
+              </button>
+            </div>
+            <button
+              id="theme-toggle"
+              class="theme-toggle"
+              type="button"
+              aria-label="Switch to dark theme"
+            >
+              Dark
+            </button>
+          </div>
+        </div>
+        <div id="gallery"></div>
+      </section>
+    </main>
+
+    <script type="module" src="/src/gallery.js"></script>
+  </body>
+</html>

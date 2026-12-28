@@ -1,0 +1,10 @@
+// scale, fit
+.scale(1,window.height/window.width,1)
+
+// color
+.color([1,0,0,1],[0,1,0,1],[0,0,1,1])
+.colorama([0.45,0.33,0.66].fast(2))
+
+// yellows, oranges
+.color(3,2,0.8)
+.luma([2,0.2],[2,1],[2.1,0.1])

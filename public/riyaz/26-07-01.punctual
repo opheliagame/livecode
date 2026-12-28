@@ -1,0 +1,21 @@
+t << time * 0.1;
+
+cl << floor $ abs $ [sin 100, sin 200, sin 400]+:t * (fx+fr+0.4);
+
+
+c1 << circle [0] [abs $ osc 0.1];
+c2 << circle [0] [abs $ osc 0.05];
+
+c << c1 - c2*0.1 + c1*c2;
+
+fit 1 $
+move [osc 0.01, osc $ 0.02*pi] $
+spin [t] $
+spin [floor [fr * 4] * pi] $
+spin [t*(-1)] $
+setfxy [fr, ft*pi] $
+
+tile [4,2] $
+move [osc 0.05, 0] $
+spin [osc 0.1] $
+c * cl >> add;

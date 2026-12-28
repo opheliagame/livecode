@@ -1,0 +1,29 @@
+
+-- hi! happy new year 2026 everyone! 
+-- here for a short time today
+-- just need to get rid of the saturated whites i think 
+
+g << 1.61803398875;
+t << time * 0.1;
+v << abs (cos $ fx*g + fy*g*2 + t) * spr [g*2, g*3] (sin t);
+
+x << floor $ fx*v; y << floor $ fy*v;
+
+col << abs $ cos $ [x*0.4, y*x*0.2, y*0.3] + t;
+
+-- show be using functions for these
+mx << sin (floor (fy*v + spr [0.5, 0] (sin $ t*2)) + t);
+my << sin (floor (fx*v + spr [0.5, 0] (sin $ t*2)) + t);
+
+c << 
+fit 1 $
+move [mx, my] $
+zoom (1+ sin x * sin y) $
+tile (v*2) $
+-- setfxy [fx + cos fx/2, fy + cos fy/2] $
+(circle 0 (1 + sin (t/4)) * col );
+
+
+gate (0.8) c >> add;
+
+fb * 0.99 >> add;

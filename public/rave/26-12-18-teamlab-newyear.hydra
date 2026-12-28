@@ -1,0 +1,260 @@
+
+// we getting hyper with hyper-hydra!
+await loadScript("https://cdn.jsdelivr.net/gh/geikha/hyper-hydra@latest/hydra-src.js")
+await loadScript("https://cdn.jsdelivr.net/gh/geikha/hyper-hydra@latest/hydra-wrap.js")
+hydraWrap.setVoid()
+await loadScript("https://cdn.jsdelivr.net/gh/geikha/hyper-hydra@latest/hydra-arithmetics.js")
+sin = (x) => Math.sin(x)
+cos = (x) => Math.cos(x)
+await loadScript("https://cdn.jsdelivr.net/gh/geikha/hyper-hydra@latest/hydra-text.js")
+
+
+// websocket from chataigne to get onset detection from supercollider our best friend
+window.oneminusone = -1
+const ws = new WebSocket('ws://localhost:8080')
+ws.onmessage = (event) => {
+  // from chataigne! Parse the incoming text into a number
+  const val = Number(event.data)
+  if (!isNaN(val)) {
+    oneminusone = val
+  }
+}
+
+
+// ticker style band name 
+text("B2B2B2")  // or OPHELIA
+//.color(255,0,255)
+.mult(osc(1,0.1,2).repeat(2,1))
+.repeat(20,20)
+.mult(shape(2).scale(3).invert())
+.out(o1)
+
+
+
+// ----- INTRO TO LIVE CODING -------
+// ----------------------------------
+
+
+window.thingstosay = ["チーム","ラボ"];
+window.tosaynow = window.thingstosay[0];
+window.count = 0;
+
+t0 = createText();
+
+renderCurrent = () => {
+  const idx = window.count % window.thingstosay.length;
+  const line = window.thingstosay[idx];
+  window.tosaynow = line;
+  t0.text(line, { 
+                  fontStyle: "bold",    // normal, bold, etc
+        fontSize: "90%",       // must be either "auto", a percentage like "90%", or pixels like "100px" 
+        textAlign: "center",    // center, left or right
+        fillStyle: "white",     // a css color, CanvasGradient or CanvasPattern
+        strokeStyle: "none",   // a css color, CanvasGradient or CanvasPattern
+                }); 
+};
+
+renderCurrent();
+
+clearInterval(window.f1); // nuke interval
+window.f1 = setInterval(() => {
+  window.count += 1;
+  renderCurrent();
+}, 1000);
+
+
+// lips for intro 
+sin = (f=0.5,a=1) => Math.abs(Math.sin(time * f))*a
+shape(2, (0.01, ()=> 0.2 + sin(2,2)),1)
+.mult(osc(1).modulate(osc([12,10,12]).rotate(1.4,1),3).kaleid([1,2,1,3,4,3,1,2,1].smooth()))
+.color([1,0,0,1],[0,1,0,1],[0,0,1,1])
+.colorama([0.45,0.33,0.66].fast(2))
+.modulateScale(osc(12),1)
+.scrollX(() => oneminusone)
+.diff(srcRelMask(t0))
+.out(o0)
+
+
+// ちょっとなんか試すかも！！！！
+
+
+
+// !!!FRAGILE!!! colorful dreams and soft flowers  
+// yappari FRAGILE dayo!!!
+shape(100,[0.5,0.25,0.5].smooth().fast(2))
+.scale(1,1,1.5)
+.kaleid(4)
+.scale([0.9,-1,1].smooth().fast(2))
+.kaleid([2,3,2].fast(2))
+.modulate(noise(2,3).modulate(o0))
+.scrollX(1,[1,-1].fast(8))
+.mult(osc(10,0.1,2))
+.modulate(
+  src(o0).scrollY(1,1),[0,0.1,0.5,1].smooth().fast(0.5))
+.add(o0,0.75)
+//.add(o1)
+//.add(srcRelMask(t0))
+  .out(o0)
+
+
+speed = 1
+
+
+src(o2).out()
+
+
+// ごめんなさい
+// ちょっと準備不足
+
+src(o3)
+.invert([1])
+.mult(
+  src(s0)
+//	.scale(0.6,0.5) // m cropped version
+	.scale(-0.6) // m full version
+//  	.scale(0.55) // m 1998
+    .scale(() => window.oneminusone*1.5)
+    .scrollX(0.1,() => window.oneminusone*0.05)
+    )
+.scrollX(1,[1,-1].fast(2))
+.modulate(o0,0.1)
+.out()
+
+// ukg rainbow with ariana is fireかも 
+pi = Math.PI
+
+shape([100,2,1,0].fast(3))
+.mult(shape(100,[1,2,1].fast(3).fit(0.5,2)).scale(1,1,2))
+.rotate([0,pi/2,0].fast(4))
+.repeat([4,6,4])
+.modulateScrollY(osc([2,4,2].fast(6)).pixelate([60,30,60]))
+.invert([0,1,0].fast(2))
+.mult(osc(10,0.3,[2,3,2]).rotate(-0.5,0.01).pixelate([-5,2,1].fit(8,84)))
+.add(noise(0.8,0.05,0.1),0)
+.rotate([0.5,-0.5],0.2)
+.scale(1,1,2)
+.out(o3)
+        
+
+speed = 4     
+
+
+// 猫入れたいからちょっと待って！！！
+
+// ukg mariah and ariana are hanging out over here 
+hydraWrap.setMirror() // always use scale with this 
+// ariana dangerous woman
+//s0.initImage("https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Dangerous_Woman_Tour2.jpg/1280px-Dangerous_Woman_Tour2.jpg") 
+// mariah caution! 2019
+// s1.initImage("https://upload.wikimedia.org/wikipedia/commons/4/46/MariahRAH270519-51_%2849620845103%29_%28cropped%29.jpg")
+// not cropped version
+s0.initImage("https://upload.wikimedia.org/wikipedia/commons/c/c5/MariahRAH270519-51_%2849620845103%29.jpg")
+// mariah 1998
+//s1.initImage("https://upload.wikimedia.org/wikipedia/commons/7/72/Mariah_Carey13_Edwards_Dec_1998.jpg")
+
+
+
+
+// こういうことありますから！！
+// ちなみにリアルタイムです 
+// lets bring mariah
+
+
+// はい、猫です
+s1.initImage("https://i.scdn.co/image/ab67616d00001e02f7f925f54f91e7772ceea291")
+
+
+pi = Math.PI
+src(s1)
+.rotate([pi,-pi*2].fast(4))
+.scrollX([1,2].fast(1).smooth(),0.5)
+.out(o2)
+// feedback 1, changing colors 
+noise([1,2],0.2,2)
+.invert([0,1].fast(0.05))
+//.rotate(1,[-1,1],-1)
+.diff(shape(()=> Math.abs(Math.sin(time/10)*100)),0.1)
+.colorama(()=> Math.abs(Math.sin(time/2)*1))
+//.scrollY(() => [0.1,0,-0.1])
+//.modulateScale(src(o0).scale(0.2))
+//.modulateScale(o0,() => Math.sin(time/5)*4)
+.modulate(src(o0),1)
+.blend(o0)
+//.blend(o0)
+//.blend(o0)
+//.blend(o0)
+//.diff(srcRelMask(t0))
+.diff(src(o2),2)
+.diff(srcRelMask(t0))
+//.modulate(src(s0),0.2       ) //
+.out(o0)
+
+
+
+
+// very common type of visuals i guess but the colors are prettyyy
+// kaleid, flower, slow 
+voronoi(5,-0.1,5)
+.add(osc(1,0,1)).kaleid(21)
+.scale(1,1,2).colorama().out(o2)
+src(o2).mult(src(s0).modulateRotate(o2,100), -0.5)
+  .out(o1)
+
+shape(4,0.7)
+.invert()
+  .mult(o1)
+.kaleid(() => (Math.floor(Math.abs(Math.sin(time*0.8))*6) + 2) * 4 )
+  .repeat(3)
+  .out(o3)
+
+src(o3).invert().mult(o1).out(o3)
+
+src(o3)
+.modulate(src(o3).modulate(osc(8),[0.2]),0.05)
+.scrollX(1,0.2)
+.scale([1,2,3].fast(1))
+.diff(srcRelMask(t0))
+  .out()
+
+
+
+// blood bath, feedback 
+// lets do this now
+pi = Math.PI
+shape([100,2,1,2,100], ()=>Math.abs(Math.sin(time*0.05))*2, 0.05)
+  .invert()
+  .modulate(noise(12).modulateScale(osc([2,4,2])), [0.2,0.4,-0.4,-0.2].ease() )
+  .diff(o2)
+  .modulateScrollX(osc(1))
+  .out(o2)
+src(o2)
+  .invert([1,0,0,1])
+  .shift([0.5,0.02,0.03].fast(0.1)) 
+.diff(text("B2B2B"))
+  .out()
+
+
+
+
+
+// aggressive shift change, black white
+shape([100,10,100],()=> Math.abs(Math.sin(time))*1+0.1)
+  .repeat(Math.PI)
+  .invert([0,1].fast(0.5))
+  .diff(src(o0).modulateScale(osc(0.5)))
+  .kaleid([48,12])
+  .scale(1,1,window.width/window.height)
+  .thresh(0.5)
+  .modulate(noise(2).modulate(osc()))
+  .invert([1].fast(0.5))
+.shift([0.5,0.02,0.03]
+      // .fast(0.1)
+      ) 
+.diff(text("B2B2B"))
+  .out()
+
+
+
+
+
+// これはLiveCodingです！ @tadokoro sanが本当にいい曲も作るので興味あるかたぜひ！！！

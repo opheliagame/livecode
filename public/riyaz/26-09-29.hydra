@@ -1,0 +1,85 @@
+// 1. Create a local file input element dynamically
+let input = document.createElement('input');
+input.type = 'file';
+input.multiple = true;
+input.accept = 'video/*';
+input.style.display = 'none';
+document.body.appendChild(input);
+
+// 2. State for holding blob URLs
+window.localVideos = [];
+window.currentIdx = 0;
+
+// 3. Create a video element and attach to Hydra source s0
+let v0 = document.createElement('video');
+v0.autoplay = true;
+v0.loop = true;
+v0.muted = true;
+s0.init({ src: v0 });
+
+// 4. Handle file selection
+input.onchange = (e) => {
+  const files = Array.from(e.target.files);
+  // Create browser blob URLs for each local file
+  window.localVideos = files.map(file => URL.createObjectURL(file));
+  console.log(`Loaded ${window.localVideos.length} local videos!`);
+  
+  if (window.localVideos.length > 0) {
+    v0.src = window.localVideos[0];
+    v0.play();
+  }
+};
+
+// Open file picker
+input.click();
+
+// 5. Function to switch videos (e.g., triggered on OSC onset)
+window.nextVideo = function nextVideo() {
+  if (window.localVideos.length === 0) return;
+  // get random video 
+  currentIdx = Math.floor(Math.random() * window.localVideos.length);
+  v0.src = window.localVideos[currentIdx];
+  
+  v0.playbackRate = 0.45;
+  v0.play();
+}
+
+// --- 6. OSC WebSocket Receiver Integration ---
+if (window.oscSocket) {
+  window.oscSocket.close(); // Clean up existing socket if re-running script
+}
+window.oscSocket = new WebSocket('ws://localhost:8081');
+window.oscSocket.onopen = () => {
+  console.log('Connected to SuperCollider OSC Relay!');
+};
+window.oscSocket.onmessage = (event) => {
+  // Parsing raw string or JSON packet from osc-relay
+  try {
+    const data = JSON.parse(event.data);
+    // Check if the OSC address matches '/onset'
+    if (data.address === '/op/onset/trigger') {
+      window.nextVideo();
+    }
+  } catch (err) {
+    // If sent as raw plain-text string over WebSocket
+    if (event.data.includes('/op/onset/trigger')) {
+      window.nextVideo();
+    }
+  }
+};
+
+
+
+
+// Render Hydra output with a filter
+
+src(s0)
+ .modulate(src(s0).scrollX(0.1,0.01))
+ .mult(src(s0).thresh(0.5,0.1))
+ //.thresh(0.5, 0.01)
+ .out(o0);
+
+
+
+window.nextVideo()
+

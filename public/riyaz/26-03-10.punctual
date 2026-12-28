@@ -1,0 +1,10 @@
+-- ikat
+
+i1 << img "https://raw.githubusercontent.com/opheliagame/videos/refs/heads/main/24-04-07-sakura1.jpg";
+t << time * 2;
+
+
+-- setfxy [fx, (pixelatey 200)] $
+-- move [(cos (rxy fx fy 32 + t)) * 1 , ((pixelatey (200 + sin t * 100)))] $
+move [0 , ((pixelatey (200 + sin t * 100)))] $
+i1 * 0.9 >> add;

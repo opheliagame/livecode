@@ -1,0 +1,16 @@
+frxy x y res = [(x * res/2) - floor (x*res/2 + 0.5), (y * res/2) - floor (y*res/2 + 0.5)];
+rand x = sin(10000000* x);
+t << time * 0.1;
+p << [osc $ seq [2, 0.5, 3]];
+l1 << hline p 0.1;
+l2 << circle p 0.5;
+c << [osc 20, osc 35, osc 4];
+ 
+spin (sin(t*2) * rand(12)*1) $
+setfxy (frxy (fx*fx) fy (osc 0.1+floor(fx*2)*0.1)* 
+ (5 + rand(abs $ osc 0.05) *20)
+)$
+ tile 2 $
+seq [l1, l2] * c * 0.8 >> add;
+     
+fb * 0.8 >> add;

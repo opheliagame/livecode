@@ -1,0 +1,33 @@
+speed = 0.1
+pi = Math.PI
+t = time*0.1
+
+s1.initScreen()
+
+await loadScript("https://cdn.jsdelivr.net/gh/geikha/hyper-hydra@latest/hydra-text.js")
+hydraText.font = "serif"
+hydraText.lineWidth = "2%"
+
+text("breathing")
+  .color(0.1,0.4,0.2)
+//     .scrollX([2,0].fast(0.1),[0.5,0].fast(0.1))
+//   .scrollY([0,2].fast(0.1),[0,0.5].fast(0.1))
+  .invert()
+.out(o1)
+
+
+src(s1)
+  .shift(()=>Math.sin(t*1.6)*0.35)
+  .luma(0.65)
+.layer(
+  text("slowly").scale(0.4)
+  .color(0.5,0.6,0).shift(()=>a.fft[0]*0.5+0.2)
+  .scrollX([1,0].fast(0.1),[0.1,0].fast(0.1))
+.scrollY([0,1].fast(0.1),[0,0.1].fast(0.1))
+)
+.layer(
+   src(o1).modulateScale(()=>Math.sin(t*500)*0.5+1)
+)
+ .invert([1,0,1].smooth())
+//.add(src(o0).invert(),0.1)
+  .out(o0)
