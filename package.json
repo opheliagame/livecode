@@ -24,6 +24,7 @@
   "dependencies": {
     "canvas": "^3.2.1",
     "gl": "^8.1.6",
+    "osc": "^2.4.5",
     "puppeteer": "^24.37.5",
     "three": "^0.182.0",
     "vite-plugin-glsl": "^1.5.5"
