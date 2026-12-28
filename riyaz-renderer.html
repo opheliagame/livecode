@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <link rel="icon" href="data:," />
+    <title>Riyaz renderer</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body,
+      #stage {
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        overflow: hidden;
+      }
+
+      body {
+        background: #101010;
+      }
+
+      #stage canvas {
+        display: block;
+        width: 100%;
+        height: 100%;
+      }
+
+      #code-preview {
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        overflow: hidden;
+        padding: 18px;
+        background: #171b1b;
+        color: #e4e6d9;
+        font: 11px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+      }
+
+      #render-error {
+        display: none;
+        position: fixed;
+        inset: auto 0 0;
+        padding: 8px;
+        background: #601f1f;
+        color: #fff;
+        font: 12px/1.4 ui-monospace, monospace;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="stage"></div>
+    <pre id="code-preview" hidden></pre>
+    <output id="render-error"></output>
+    <script type="module" src="/src/riyaz-renderer.js"></script>
+  </body>
+</html>

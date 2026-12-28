@@ -3,9 +3,11 @@ import fs from "fs";
 import path from "path";
 
 const shaderRoot = "public/shaders";
+const riyazRoot = "public/riyaz";
 const outputFile = "public/data/shaders.json";
+const riyazExtensions = [".hydra", ".punctual", ".livecodelab", ".md"];
 
-function walk(dir, fileList = []) {
+function walk(dir, extensions, fileList = []) {
   const files = fs.readdirSync(dir);
 
   files.forEach((file) => {
@@ -13,8 +15,8 @@ function walk(dir, fileList = []) {
     const stat = fs.statSync(fullPath);
 
     if (stat.isDirectory()) {
-      walk(fullPath, fileList);
-    } else if (file.endsWith(".frag")) {
+      walk(fullPath, extensions, fileList);
+    } else if (extensions.some((extension) => file.endsWith(extension))) {
       fileList.push(fullPath);
     }
   });
@@ -40,11 +42,12 @@ function getCreationDate(fullPath) {
   return new Date(timestamp).toISOString();
 }
 
-const shaderFiles = walk(shaderRoot);
+const shaderFiles = walk(shaderRoot, [".frag"]);
+const riyazFiles = walk(riyazRoot, riyazExtensions);
 
-const data = shaderFiles.map((fullPath) => {
+const shaderData = shaderFiles.map((fullPath) => {
   // Convert to web path relative to public/
-  const relative = fullPath.replace("public/", "").replace(/\\/g, "/");
+  const relative = path.relative("public", fullPath).replace(/\\/g, "/");
 
   const fileName = path.basename(fullPath);
   const title = fileName.replace(".frag", "");
@@ -56,12 +59,33 @@ const data = shaderFiles.map((fullPath) => {
   return {
     title,
     createdAt: getCreationDate(fullPath),
+    format: "glsl",
     file: relative.replace("shaders/", ""),
     path: relative,
     image: screenshotPath,
   };
 });
 
+const riyazData = riyazFiles.map((fullPath) => {
+  const relative = path.relative("public", fullPath).replace(/\\/g, "/");
+  const fileName = path.basename(fullPath);
+  const title = fileName.replace(/(?:\.est)?\.(?:punctual|hydra|livecodelab|md)$/, "");
+  const format = fileName.endsWith(".punctual")
+    ? "punctual"
+    : path.extname(fileName).slice(1);
+
+  return {
+    title,
+    createdAt: getCreationDate(fullPath),
+    format,
+    file: relative,
+    path: relative,
+    image: `screenshots/${relative}.png`,
+  };
+});
+
+const data = [...shaderData, ...riyazData];
+
 fs.writeFileSync(outputFile, JSON.stringify(data, null, 2));
 
-console.log(`Generated ${data.length} shaders`);
+console.log(`Generated ${data.length} gallery entries`);

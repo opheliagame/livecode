@@ -41,6 +41,9 @@ if (typeof import.meta !== "undefined" && import.meta.env) {
 const fragmentShaderFile = await fetch(
   `${base}public/shaders/${shaderName}`,
 ).then((r) => r.text());
+const glslVersion = /^\s*#version\s+300\s+es\b/m.test(fragmentShaderFile)
+  ? THREE.GLSL3
+  : null;
 
 let vertexShader = resolveLygiaAsync(vertexShaderFile);
 let fragmentShader = resolveLygiaAsync(fragmentShaderFile);
@@ -49,6 +52,7 @@ const material = new THREE.ShaderMaterial({
   vertexShader,
   // resolve resuts in version directive in the middle of file, remove for now
   fragmentShader: fragmentShader.replace(/#version .+/g, "").trim(),
+  glslVersion,
   uniforms,
 });
 

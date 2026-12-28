@@ -19,7 +19,8 @@
     "build": "vite build",
     "preview": "vite preview",
     "generate": "node scripts/generate_json_data.js",
-    "screenshots": "node scripts/generate_screenshots.js"
+    "screenshots": "node scripts/generate_screenshots.js",
+    "riyaz:screenshots": "node scripts/generate_riyaz_screenshots.js"
   },
   "dependencies": {
     "canvas": "^3.2.1",
@@ -30,6 +31,8 @@
     "vite-plugin-glsl": "^1.5.5"
   },
   "devDependencies": {
+    "hydra-synth": "^1.4.0",
+    "punctual": "github:dktr0/Punctual#0.5.2.3",
     "vite": "^7.3.1"
   }
 }

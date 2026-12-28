@@ -4,6 +4,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import test from "node:test";
+import puppeteer from "puppeteer";
 
 test("generates both dimensions and preserves existing files on shader failure", () => {
   const output = fs.mkdtempSync(path.join(os.tmpdir(), "shader-screenshots-"));
@@ -45,6 +46,8 @@ test("renders corrected shader syntax", {
   try {
     for (const shader of [
       "arches/06.frag",
+      "arches/07.frag",
+      "arches/08.frag",
       "arches/09.frag",
       "recreate/tile6.frag",
       "soft/grad2.frag",
@@ -59,5 +62,49 @@ test("renders corrected shader syntax", {
     }
   } finally {
     fs.rmSync(output, { recursive: true, force: true });
+  }
+});
+
+test("migrated mesh fragment renders with a matching WebGL 2 vertex shader", async () => {
+  const fragment = fs.readFileSync("public/shaders/soft/mesh/cube.frag", "utf8");
+  const browser = await puppeteer.launch({ headless: true });
+  try {
+    const page = await browser.newPage();
+    const pixel = await page.evaluate((source) => {
+      const gl = document.createElement("canvas").getContext("webgl2");
+      if (!gl) throw new Error("WebGL 2 is unavailable");
+      const compile = (type, text) => {
+        const shader = gl.createShader(type);
+        gl.shaderSource(shader, text);
+        gl.compileShader(shader);
+        if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
+          throw new Error(gl.getShaderInfoLog(shader));
+        }
+        return shader;
+      };
+      const vertex = `#version 300 es
+        out vec3 vColor;
+        void main() {
+          vec2 positions[3] = vec2[3](vec2(-1.0, -1.0), vec2(3.0, -1.0), vec2(-1.0, 3.0));
+          gl_Position = vec4(positions[gl_VertexID], 0.0, 1.0);
+          vColor = vec3(0.2, 0.4, 0.6);
+        }`;
+      const program = gl.createProgram();
+      gl.attachShader(program, compile(gl.VERTEX_SHADER, vertex));
+      gl.attachShader(program, compile(gl.FRAGMENT_SHADER, source));
+      gl.linkProgram(program);
+      if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
+        throw new Error(gl.getProgramInfoLog(program));
+      }
+      gl.useProgram(program);
+      gl.viewport(0, 0, gl.drawingBufferWidth, gl.drawingBufferHeight);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+      const result = new Uint8Array(4);
+      gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, result);
+      return [...result];
+    }, fragment);
+    assert.deepEqual(pixel, [51, 102, 153, 255]);
+  } finally {
+    await browser.close();
   }
 });
