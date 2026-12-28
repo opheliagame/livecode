@@ -35,6 +35,7 @@ uniform float u_time;
 #include "lygia/generative/fbm.glsl";
 #include "lygia/generative/snoise.glsl";
 
+
 void main() {
   vec2 st = gl_FragCoord.st / u_resolution.xy;
   st = ratio(st, u_resolution);
@@ -51,22 +52,22 @@ void main() {
   // b = b+ step(0.5, st.x);
 
   vec2 s = vec2(1.0, 1.73);
-  vec4 hexIndex = round(vec4(st, st - vec2(0.5, 1.0)) / s.xyxy);
+  vec4 hexIndex = floor(vec4(st, st - vec2(0.5, 1.0)) / s.xyxy + 0.5);
   vec4 offset = vec4(st - hexIndex.xy * s, st - (hexIndex.zw + 0.5) * s);
   vec4 res = dot(offset.xy, offset.xy) < dot(offset.zw, offset.zw)
     ? vec4(offset.xy, hexIndex.xy) : vec4(offset.zw, hexIndex.zw);
 
   float c = fill(polySDF(((res.xy + 0.5)), 6), 0.865, 0.01);
   float c4 = stroke(polySDF(((res.xy + 0.5)), 6), 0.865, 0.01, 0.01);
-  float c1 = stroke(starSDF((rotate(res.xy + 0.5, radians(30))), 6, 0.335), 1.0, 0.1, 0.01);
-  float c2 = fill(starSDF((rotate(res.xy + 0.5, radians(30))), 6, 0.335), 1.0, 0.01);
-  float c3 = fill(starSDF((rotate(res.xy + 0.5, radians(0))), 6, 0.335), 0.6, 0.01);
+  float c1 = stroke(starSDF((rotate(res.xy + 0.5, radians(30.0))), 6, 0.335), 1.0, 0.1, 0.01);
+  float c2 = fill(starSDF((rotate(res.xy + 0.5, radians(30.0))), 6, 0.335), 1.0, 0.01);
+  float c3 = fill(starSDF((rotate(res.xy + 0.5, radians(0.0))), 6, 0.335), 0.6, 0.01);
 
   // 8 point
-  float d11 = fill(starSDF(rotate(fract(st * 4.0), radians(45)), 4, 1.0), 1.0, 0.01);
-  float d1 = stroke(rectSDF(rotate(fract(st * 4.0), radians(0)), vec2(1.0)), 1.0, 0.1, 0.01);
-  float d2 = fill(starSDF(rotate(fract(st * 4.0) + vec2(0.1, 0.0), radians(45 / 2)), 8, 0.38), 1.1, 0.01);
-  float d21 = fill(starSDF(rotate(fract(st * 4.0) - vec2(0.37, 0.0), radians(45)), 4, 0.0), 0.5, 0.01);
+  float d11 = fill(starSDF(rotate(fract(st * 4.0), radians(45.0)), 4, 1.0), 1.0, 0.01);
+  float d1 = stroke(rectSDF(rotate(fract(st * 4.0), radians(0.0)), vec2(1.0)), 1.0, 0.1, 0.01);
+  float d2 = fill(starSDF(rotate(fract(st * 4.0) + vec2(0.1, 0.0), radians(float(45 / 2))), 8, 0.38), 1.1, 0.01);
+  float d21 = fill(starSDF(rotate(fract(st * 4.0) - vec2(0.37, 0.0), radians(45.0)), 4, 0.0), 0.5, 0.01);
 
   // 10 point
   // this doesnt work!

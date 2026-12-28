@@ -44,6 +44,7 @@ uniform float u_time;
 #include "lygia/generative/fbm.glsl";
 #include "lygia/generative/snoise.glsl";
 
+
 void main() {
   vec2 st = gl_FragCoord.st / u_resolution.xy;
   st = ratio(st, u_resolution);
@@ -54,7 +55,7 @@ void main() {
 
   st = fract(st * res);
 
-  st += mod(i.x + i.y, 2.0) == 0 ? vec2(0.5, 0.0) : vec2(0.0, 0.5);
+  st += mod(i.x + i.y, 2.0) == 0.0 ? vec2(0.5, 0.0) : vec2(0.0, 0.5);
   // st += mod(i.y, 2.0) == 0 ? vec2(0.0, 0.5) : vec2(0.0);
   st = fract(st);
 

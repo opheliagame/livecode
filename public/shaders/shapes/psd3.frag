@@ -1,10 +1,9 @@
-#version 300 es
+#version 120
 
+#ifdef GL_ES
 precision highp float;
 precision highp sampler2D;
-
-in vec2 uv;
-out vec4 out_color;
+#endif
 
 uniform vec2 u_resolution;
 uniform float u_time;
@@ -13,22 +12,21 @@ uniform sampler2D u_textures[16];
 
 #define PI 3.1415926538
 
-#include "lygia/draw/fill"
-#include "lygia/draw/stroke"
-#include "lygia/draw/crossSDF"
-#include "lygia/draw/rectSDF"
+#include "lygia/draw/fill.glsl"
+#include "lygia/draw/stroke.glsl"
+#include "lygia/sdf/crossSDF.glsl"
+#include "lygia/sdf/rectSDF.glsl"
 
 void main() {
-  vec2 st = (2. * uv - 1.) * vec2(u_resolution.x / u_resolution.y, 1.);
+  vec2 st = (2. * gl_FragCoord.xy / u_resolution - 1.) * vec2(u_resolution.x / u_resolution.y, 1.);
   vec2 mouse = u_mouse.xy / u_resolution;
   vec2 uv1 = (st + 1.) / 2.;
 
   float r1 = fill(rectSDF(uv1), 0.55);
 
   float rin = 0.0;
-  int no = 4;
-  for (int j = 0; j < no; j++) {
-    float x = (float(j % 2) * 2.0 - 1.0) / 3.;
+  for (int j = 0; j < 4; j++) {
+    float x = (mod(float(j), 2.0) * 2.0 - 1.0) / 3.;
     float y = (float(j / 2) * 2.0 - 1.0) / 3.;
     vec2 pos = vec2(x, y);
 
@@ -47,5 +45,5 @@ void main() {
   rin += stroke(rectSDF(uv1), 0.7, 0.015);
 
   float c = rin;
-  out_color = vec4(vec3(c), 1.);
+  gl_FragColor = vec4(vec3(c), 1.);
 }

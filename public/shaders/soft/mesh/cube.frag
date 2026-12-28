@@ -1,8 +1,12 @@
-#version 120 core
+#version 120
 
-in vec4 v_color;
+#ifdef GL_ES
+precision highp float;
+#endif
+varying vec3 vColor;
+
 
 void main()
 {
-  gl_FragColor = vec4(vec3(v_color.xyz), 1.0);
+  gl_FragColor = vec4(vColor, 1.0);
 }

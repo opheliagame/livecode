@@ -1,3 +1,4 @@
+#version 120
 // Author @kyndinfo - 2016
 // http://www.kynd.info
 // Title: Cubic Bezier
@@ -15,9 +16,9 @@ uniform float u_time;
 #define PI 3.1415926538
 #define BLACK vec3(0.0)
 #define WHITE vec3(1.0)
-#define PINK vec3(249/255.0,188/255.0,207/255.0)
-#define BLUE vec3(101/255.0,153/255.0,229/255.0)
-#define YELLOW vec3(248/255.0,233/255.0,8/255.0)
+#define PINK vec3(249.0/255.0,188.0/255.0,207.0/255.0)
+#define BLUE vec3(101.0/255.0,153.0/255.0,229.0/255.0)
+#define YELLOW vec3(248.0/255.0,233.0/255.0,8.0/255.0)
 
 // Helper functions:
 float slopeFromT(float t, float A, float B, float C) {
@@ -97,6 +98,7 @@ vec3 drawPoints(vec3 color, vec2 st, vec2 cp0, vec2 cp1, float px) {
 #include "lygia/generative/cnoise.glsl";
 #include "lygia/color/blend/difference.glsl";
 
+
 void main() {
   vec2 st = gl_FragCoord.xy / u_resolution.xy;
   st = ratio(st, u_resolution);
@@ -117,8 +119,8 @@ void main() {
   st = st / PI;
 
   for (int i = 1; i <= 10; i++) {
-    float r1 = random(i * 100.0);
-    float r2 = random(i * 45.0);
+    float r1 = random(float(i) * 100.0);
+    float r2 = random(float(i) * 45.0);
 
     float x = r1 < 0.5 ? st.x : st.y;
     float y = r1 < 0.5 ? st.y : st.x;
@@ -129,9 +131,9 @@ void main() {
     float l = l1;
     for (int j = 1; j <= 2; j++) {
       // control point
-      vec2 p1 = vec2(float(j) + r1, j + r2);
+      vec2 p1 = vec2(float(j) + r1, float(j) + r2);
       vec2 cp2 = vec2(p1.x + (p1.x - cp1.x) * 0.5 - float(j), p1.y + (p1.y - cp1.y) * 0.5 - float(j));
-      vec2 cp3 = vec2(random(j), random(i * 10) + r2);
+      vec2 cp3 = vec2(random(float(j)), random(float(i * 10)) + r2);
 
       float l2 = cubicBezier(x - float(j), cp2, cp3);
       l = l + l2;

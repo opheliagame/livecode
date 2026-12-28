@@ -59,20 +59,6 @@ vec2 get_st(vec2 st, vec2 res) {
 #include "lygia/generative/random.glsl";
 #include "lygia/generative/gnoise.glsl";
 
-float[] time_sig = float[4](    
-  0.25,
-  0.5,
-  0.75,
-  1.0
-);
-
-float[] beat = float[4](
-  1.0,
-  -1.0,
-  1.0,
-  1.0
-);
-
 void main() {
   vec2 st = gl_FragCoord.st / u_resolution.xy;
   st = ratio(st, u_resolution);
@@ -82,7 +68,6 @@ void main() {
   float circle = fill(circleSDF(uv), 0.1, 0.001);
   float rect = fill(rectSDF(uv), 0.1, 0.001);
   float tri = fill(triSDF(uv), 0.1, 0.001);
-  float[] sample_shapes = float[3](circle, tri, rect);
 
   float mod1 = step(0.5, fract(st.y * 2.0)) == 0.0 ? 1.0 : 0.0;
 
@@ -114,15 +99,10 @@ void main() {
     8.0;
 
   int index = int(mod(fract(t) * beat, beat));
-  float[] shapes = float[4](
-      s1,
-      s2,
-      ss1,
-      s2
-  );
-
-  float ts1 = shapes[int(mod(float(index), 4.0))];
-  float ts2 = shapes[int(mod(float(index - 1), 4.0))];
+  int shapeIndex = int(mod(float(index), 4.0));
+  int previousShapeIndex = int(mod(float(index - 1), 4.0));
+  float ts1 = shapeIndex == 0 ? s1 : shapeIndex == 2 ? ss1 : s2;
+  float ts2 = previousShapeIndex == 0 ? s1 : previousShapeIndex == 2 ? ss1 : s2;
 
   vec3 color = BLACK;
   // color = mix(color, BLACK, s1);
@@ -133,7 +113,7 @@ void main() {
   color = mix(color, BLACK, c1);
   // color = mix(color, index== 0 ? BLACK : WHITE, c0);
   color = mix(color, WHITE, c0 + c20 + c30 + c40);
-  color = mix(color, WHITE, sample_shapes[beat_change_index]);
+  color = mix(color, WHITE, beat_change_index == 0 ? circle : beat_change_index == 1 ? tri : rect);
 
   gl_FragColor = vec4(color, 1.0);
 }

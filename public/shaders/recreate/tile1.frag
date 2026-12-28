@@ -13,7 +13,7 @@ precision mediump float;
 #define ORANGE vec3(255, 128, 59)/255.0
 #define PINK vec3(	255, 147, 142)/255.0
 #define BLUE vec3(2, 8, 135)/255.0
-#define YELLOW vec3(251/255.0,209/255.0,100/255.0)
+#define YELLOW vec3(251.0/255.0,209.0/255.0,100.0/255.0)
 #define RED vec3(255, 62, 65)/255.0
 #define GREY1 vec3(222,223,224)/255.0
 #define GREY2 vec3(230,230,231)/255.0
@@ -35,6 +35,7 @@ uniform float u_time;
 #include "lygia/sdf/circleSDF.glsl";
 #include "lygia/sdf/raysSDF.glsl";
 #include "lygia/sdf/rhombSDF.glsl";
+#include "lygia/sdf/triSDF.glsl";
 #include "lygia/sdf/flowerSDF.glsl";
 #include "lygia/generative/random.glsl";
 #include "lygia/generative/gnoise.glsl";
@@ -56,7 +57,7 @@ float voronoi(vec2 st, vec2 center, float scale) {
   vec2 i = floor(st);
   vec2 f = fract(st);
 
-  float d = 1;
+  float d = 1.0;
 
   for (int y = -1; y <= 1; y++) {
     for (int x = -1; x <= 1; x++) {
@@ -72,32 +73,33 @@ float voronoi(vec2 st, vec2 center, float scale) {
   return d;
 }
 
+
 void main() {
   vec2 st = gl_FragCoord.st / u_resolution.xy;
   st = ratio(st, u_resolution);
   float t = u_time / 2.0;
 
-  st = rotate(st, radians(30));
+  st = rotate(st, radians(30.0));
   st = (st) * 3.0;
   // st = abs(st);
 
   vec2 s = vec2(1.0, 1.73);
-  vec4 hexIndex = round(vec4(st, st - vec2(0.5, 1.0)) / s.xyxy);
+  vec4 hexIndex = floor(vec4(st, st - vec2(0.5, 1.0)) / s.xyxy + 0.5);
   vec4 offset = vec4(st - hexIndex.xy * s, st - (hexIndex.zw + 0.5) * s);
   vec4 res = dot(offset.xy, offset.xy) < dot(offset.zw, offset.zw)
     ? vec4(offset.xy, hexIndex.xy) : vec4(offset.zw, hexIndex.zw);
 
   vec2 uv = res.xy + 0.5;
   // float s = 0.8;
-  float r1 = rhombSDF(rotate(uv + vec2(0.0, -(1 / 1.73) / 2), radians(90)));
-  float r2 = rhombSDF(rotate(uv + vec2(0.25, (1 / 1.73) / 4), radians(30)));
-  float r3 = rhombSDF(rotate(uv + vec2(-0.25, (1 / 1.73) / 4), radians(150)));
-  float t1 = triSDF(rotate(uv, radians(30)) + vec2(0.0, (1 / 1.73) / 2));
-  float t2 = triSDF(rotate(uv, radians(90)) + vec2(0.0, (1 / 1.73) / 2));
-  float t3 = triSDF(rotate(uv, radians(150)) + vec2(0.0, (1 / 1.73) / 2));
-  float t4 = triSDF(rotate(uv, radians(210)) + vec2(0.0, (1 / 1.73) / 2));
-  float t5 = triSDF(rotate(uv, radians(270)) + vec2(0.0, (1 / 1.73) / 2));
-  float t6 = triSDF(rotate(uv, radians(330)) + vec2(0.0, (1 / 1.73) / 2));
+  float r1 = rhombSDF(rotate(uv + vec2(0.0, -(1.0 / 1.73) / 2.0), radians(90.0)));
+  float r2 = rhombSDF(rotate(uv + vec2(0.25, (1.0 / 1.73) / 4.0), radians(30.0)));
+  float r3 = rhombSDF(rotate(uv + vec2(-0.25, (1.0 / 1.73) / 4.0), radians(150.0)));
+  float t1 = triSDF(rotate(uv, radians(30.0)) + vec2(0.0, (1.0 / 1.73) / 2.0));
+  float t2 = triSDF(rotate(uv, radians(90.0)) + vec2(0.0, (1.0 / 1.73) / 2.0));
+  float t3 = triSDF(rotate(uv, radians(150.0)) + vec2(0.0, (1.0 / 1.73) / 2.0));
+  float t4 = triSDF(rotate(uv, radians(210.0)) + vec2(0.0, (1.0 / 1.73) / 2.0));
+  float t5 = triSDF(rotate(uv, radians(270.0)) + vec2(0.0, (1.0 / 1.73) / 2.0));
+  float t6 = triSDF(rotate(uv, radians(330.0)) + vec2(0.0, (1.0 / 1.73) / 2.0));
 
   // float v = smoothstep(0.3, 1.0, voronoi(res.xy, res.zw, 2.0));
 
@@ -108,12 +110,12 @@ void main() {
   float f1 = fill(r1, 0.6, 0.01) + fill(r2, 0.6, 0.01) + fill(r3, 0.6, 0.01);
   float f2 = fill(r1, 0.2, 0.01) + fill(r2, 0.2, 0.01) + fill(r3, 0.2, 0.01);
 
-  float s4 = stroke(t1, (1 / 1.73), 0.05, b)
-      + stroke(t2, (1 / 1.73), 0.05, b)
-      + stroke(t3, (1 / 1.73), 0.05, b)
-      + stroke(t4, (1 / 1.73), 0.05, b)
-      + stroke(t5, (1 / 1.73), 0.05, b)
-      + stroke(t6, (1 / 1.73), 0.05, b);
+  float s4 = stroke(t1, (1.0 / 1.73), 0.05, b)
+      + stroke(t2, (1.0 / 1.73), 0.05, b)
+      + stroke(t3, (1.0 / 1.73), 0.05, b)
+      + stroke(t4, (1.0 / 1.73), 0.05, b)
+      + stroke(t5, (1.0 / 1.73), 0.05, b)
+      + stroke(t6, (1.0 / 1.73), 0.05, b);
 
   float n = fbm(st * 0.5) * 1.0;
 

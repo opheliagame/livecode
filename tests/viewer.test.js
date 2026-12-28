@@ -2,9 +2,15 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import test from "node:test";
 import puppeteer from "puppeteer";
+import { build } from "vite";
 
-test("viewer renders GLSL ES 3 and legacy fragment shaders", async () => {
-  const viewer = fs.readFileSync("src/viewer.js", "utf8");
+test("built viewer loads and renders shaders under the configured base path", async () => {
+  const result = await build({ logLevel: "silent", build: { write: false } });
+  const outputs = Array.isArray(result) ? result.flatMap((item) => item.output) : result.output;
+  const assets = new Map(outputs.map((item) => [
+    `/livecode/${item.fileName}`,
+    item.type === "chunk" ? item.code : item.source,
+  ]));
   const three = fs.readFileSync("node_modules/three/build/three.module.js", "utf8");
   const threeCore = fs.readFileSync("node_modules/three/build/three.core.js", "utf8");
   const browser = await puppeteer.launch({ headless: true });
@@ -30,15 +36,17 @@ test("viewer renders GLSL ES 3 and legacy fragment shaders", async () => {
       const url = new URL(request.url());
       let body;
       let contentType = "application/javascript";
-      if (url.hostname === "shader.test" && url.pathname === "/viewer.html") {
-        contentType = "text/html";
-        body = '<link rel="icon" href="data:,"><div id="app"></div><script type="module" src="/src/viewer.js"></script>';
-      } else if (url.hostname === "shader.test" && url.pathname === "/src/viewer.js") {
-        body = viewer;
-      } else if (url.hostname === "shader.test" && url.pathname.endsWith("/modern.frag")) {
+      if (url.hostname === "shader.test" && url.pathname === "/livecode/shaders/modern.frag") {
         body = "#version 300 es\nout vec4 fragColor;\nvoid main() { fragColor = vec4(0.0, 1.0, 0.0, 1.0); }";
-      } else if (url.hostname === "shader.test" && url.pathname.endsWith("/legacy.frag")) {
+      } else if (url.hostname === "shader.test" && url.pathname === "/livecode/shaders/legacy.frag") {
         body = "#version 120\nvoid main() { gl_FragColor = vec4(1.0, 0.0, 0.0, 1.0); }";
+      } else if (url.hostname === "shader.test" && assets.has(url.pathname)) {
+        body = assets.get(url.pathname);
+        if (url.pathname.endsWith(".html")) contentType = "text/html";
+        if (url.pathname.endsWith(".css")) contentType = "text/css";
+      } else if (url.hostname === "shader.test" && url.pathname === "/favicon.ico") {
+        contentType = "image/x-icon";
+        body = "";
       } else if (url.hostname === "unpkg.com" && url.pathname.endsWith("/three.module.js")) {
         body = three;
       } else if (url.hostname === "unpkg.com" && url.pathname.endsWith("/three.core.js")) {
@@ -62,7 +70,7 @@ test("viewer renders GLSL ES 3 and legacy fragment shaders", async () => {
       ["modern.frag", [0, 255, 0, 255]],
       ["legacy.frag", [255, 0, 0, 255]],
     ]) {
-      await page.goto(`http://shader.test/viewer.html?shader=${shader}`);
+      await page.goto(`http://shader.test/livecode/viewer.html?shader=${shader}`);
       await page.waitForFunction(() => window.__shaderReady === true);
       const pixel = await page.evaluate(() => {
         const gl = document.querySelector("canvas").getContext("webgl2");

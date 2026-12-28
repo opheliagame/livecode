@@ -17,7 +17,7 @@ precision mediump float;
 #define ORANGE vec3(255, 128, 59)/255.0
 #define PINK vec3(	255, 147, 142)/255.0
 #define BLUE vec3(23,81,144)/255.0
-#define YELLOW vec3(251/255.0,209/255.0,100/255.0)
+#define YELLOW vec3(251.0/255.0,209.0/255.0,100.0/255.0)
 #define RED vec3(255, 62, 65)/255.0
 #define GREY1 vec3(222,223,224)/255.0
 #define GREY2 vec3(230,230,231)/255.0
@@ -48,6 +48,7 @@ uniform float u_time;
 #include "lygia/generative/snoise.glsl";
 #include "lygia/math/map.glsl";
 
+
 void main() {
   vec2 st = gl_FragCoord.st / u_resolution.xy;
   st = ratio(st, u_resolution);
@@ -58,7 +59,7 @@ void main() {
 
   st = fract(st * res);
   float angle1 = atan(st.y + 0.5, st.x + 1.0);
-  st = mod(i.x + i.y, 2.0) == 0 ? rotate(st, radians(90)) : rotate(st, radians(0));
+  st = mod(i.x + i.y, 2.0) == 0.0 ? rotate(st, radians(90.0)) : rotate(st, radians(0.0));
   // st = mod(i.x+i.y, 2.0) == 0 ? rotate(st, radians(60)) : rotate(st, radians(-60));
   // st1 = fract(st1*res);
   vec2 st1 = fract(st - 0.5);

@@ -1,3 +1,4 @@
+#version 120
 // Author @kyndinfo - 2016
 // http://www.kynd.info
 // Title: Cubic Bezier
@@ -15,9 +16,9 @@ uniform float u_time;
 #define PI 3.1415926538
 #define BLACK vec3(0.0)
 #define WHITE vec3(1.0)
-#define PINK vec3(249/255.0,188/255.0,207/255.0)
-#define BLUE vec3(101/255.0,153/255.0,229/255.0)
-#define YELLOW vec3(248/255.0,233/255.0,8/255.0)
+#define PINK vec3(249.0/255.0,188.0/255.0,207.0/255.0)
+#define BLUE vec3(101.0/255.0,153.0/255.0,229.0/255.0)
+#define YELLOW vec3(248.0/255.0,233.0/255.0,8.0/255.0)
 
 // Helper functions:
 float slopeFromT(float t, float A, float B, float C) {
@@ -87,6 +88,7 @@ float cubicBezier(float x, vec2 a, vec2 b) {
 #include "lygia/generative/cnoise.glsl";
 #include "lygia/color/blend/difference.glsl";
 
+
 void main() {
   vec2 st = gl_FragCoord.xy / u_resolution.xy;
   st = ratio(st, u_resolution);
@@ -104,8 +106,8 @@ void main() {
   st = st * res;
 
   for (int i = 0; i < 2; i++) {
-    float r1 = -(random(i * 4.0) * 2.0 - 1.0);
-    float r2 = random(i * 22.0) * 2.0 - 1.0;
+    float r1 = -(random(float(i) * 4.0) * 2.0 - 1.0);
+    float r2 = random(float(i) * 22.0) * 2.0 - 1.0;
 
     float l1 = r1 * st.x + r2 * st.y;
     vec3 ctemp = mix(PINK, YELLOW, l1);
@@ -113,8 +115,8 @@ void main() {
 
     float r3 = pnoise(st, vec2(cnoise(st)));
 
-    float sx = cnoise((ctemp.xy) + random(i * 10.0));
-    float sy = cnoise((ctemp.zy) + random(i * 33.0));
+    float sx = cnoise((ctemp.xy) + random(float(i) * 10.0));
+    float sy = cnoise((ctemp.zy) + random(float(i) * 33.0));
     float x = r1 < 0.5 ? sx : sy;
     float y = r2 < 0.5 ? sy : sx;
 

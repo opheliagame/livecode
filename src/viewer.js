@@ -39,7 +39,7 @@ if (typeof import.meta !== "undefined" && import.meta.env) {
 }
 
 const fragmentShaderFile = await fetch(
-  `${base}public/shaders/${shaderName}`,
+  `${base}shaders/${shaderName}`,
 ).then((r) => r.text());
 const glslVersion = /^\s*#version\s+300\s+es\b/m.test(fragmentShaderFile)
   ? THREE.GLSL3

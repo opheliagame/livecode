@@ -1,3 +1,4 @@
+#version 120
 #ifdef GL_ES
 precision mediump float;
 #endif
@@ -62,11 +63,12 @@ vec4 circ(vec2 st, float s, float r) {
   return vec4(col, c1);
 }
 
+
 void main() {
   vec2 st = gl_FragCoord.xy / u_resolution.xy;
   st = ratio(st, u_resolution);
   float t = u_time / 1.0;
-  int size = 16;
+  const int size = 16;
 
   vec2 mod_st = rotate(st, radians(45.0), vec2(0.5));
 

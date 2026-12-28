@@ -57,19 +57,10 @@ vec2 get_st(vec2 st, vec2 res) {
 #include "lygia/generative/random.glsl";
 #include "lygia/generative/gnoise.glsl";
 
-float[] time_sig = float[4](    
-  0.25,
-  0.5,
-  0.75,
-  1.0
-);
+float beatValue(int index) {
+  return index == 0 ? 0.25 : index == 1 ? -0.5 : index == 2 ? 0.75 : 1.0;
+}
 
-float[] beat = float[4](
-  1.0,
-  -1.0,
-  1.0,
-  1.0
-);
 
 void main() {
   vec2 st = gl_FragCoord.st / u_resolution.xy;
@@ -78,7 +69,7 @@ void main() {
 
   int index = int(mod(fract(t) * 4.0, 4.0));
 
-  float b_res = time_sig[index] * beat[index];
+  float b_res = beatValue(index);
   float ones = b_res < 0.0 ? 0.0 : 1.0;
 
   float rot = float(index) * 45.0 / 2.0;
@@ -88,9 +79,7 @@ void main() {
   float circle = circleSDF(st);
   float rect = rectSDF(rotate(st, radians(rot)));
 
-  float[] shapes = float[1](rect);
-  int i_shape = int(mod(floor(t), 2.0));
-  float shape = shapes[i_shape];
+  float shape = rect;
 
   float a = stroke(pointedArchSDF(
         get_st(

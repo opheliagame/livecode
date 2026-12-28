@@ -13,9 +13,9 @@ precision mediump float;
 // #define YELLOW vec3(251, 244, 168)/255.0
 #define RED vec3(255, 62, 65)/255.0
 
-#define PINK vec3(249/255.0,188/255.0,207/255.0)
-#define BLUE vec3(101/255.0,153/255.0,229/255.0)
-#define YELLOW vec3(248/255.0,233/255.0,8/255.0)
+#define PINK vec3(249.0/255.0,188.0/255.0,207.0/255.0)
+#define BLUE vec3(101.0/255.0,153.0/255.0,229.0/255.0)
+#define YELLOW vec3(248.0/255.0,233.0/255.0,8.0/255.0)
 
 uniform vec2 u_resolution;
 uniform float u_time;
@@ -33,10 +33,6 @@ uniform float u_time;
 #include "lygia/draw/stroke.glsl";
 #include "lygia/color/blend/difference.glsl";
 
-float sx1 = random(2.0);
-float sy1 = random(4.0);
-float sx2 = random(6.0);
-float sy2 = random(8.0);
 
 void main() {
   vec2 st = gl_FragCoord.xy / u_resolution.xy;
@@ -45,8 +41,8 @@ void main() {
 
   vec3 color = PINK;
   for (int i = 0; i < 64; i++) {
-    float sx1 = random(i - 10.0);
-    float sy1 = random(i + 4.0);
+    float sx1 = random(float(i) - 10.0);
+    float sy1 = random(float(i) + 4.0);
 
     float l1 = sx1 * st.x + sy1 * st.y;
 

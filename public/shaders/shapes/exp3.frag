@@ -35,6 +35,7 @@ uniform float u_time;
 #include "lygia/generative/fbm.glsl";
 #include "lygia/generative/snoise.glsl";
 
+
 void main() {
   vec2 st = gl_FragCoord.st / u_resolution.xy;
   st = ratio(st, u_resolution);
@@ -54,15 +55,15 @@ void main() {
   vec2 s = vec2(1.4, 1.0);
   st = st / s;
   st = (st) * 4.0;
-  vec4 hexIndex = round(vec4(st, st - vec2(0.5, 1.0)) / s.xyxy);
+  vec4 hexIndex = floor(vec4(st, st - vec2(0.5, 1.0)) / s.xyxy + 0.5);
   vec4 offset = vec4(st - hexIndex.xy * s, st - (hexIndex.zw + 0.5) * s);
   vec2 res = fract(st);
 
   float c = fill(polySDF((fract(st)), 8), 1.0, 0.01);
   float c4 = stroke(polySDF(((res.xy + 0.5)), 6), 0.865, 0.01, 0.01);
-  float c1 = stroke(starSDF((rotate(res.xy + 0.5, radians(30))), 6, 0.335), 1.0, 0.1, 0.01);
-  float c2 = fill(starSDF((rotate(res.xy + 0.5, radians(30))), 6, 0.335), 1.0, 0.01);
-  float c3 = fill(starSDF((rotate(res.xy + 0.5, radians(0))), 6, 0.335), 0.6, 0.01);
+  float c1 = stroke(starSDF((rotate(res.xy + 0.5, radians(30.0))), 6, 0.335), 1.0, 0.1, 0.01);
+  float c2 = fill(starSDF((rotate(res.xy + 0.5, radians(30.0))), 6, 0.335), 1.0, 0.01);
+  float c3 = fill(starSDF((rotate(res.xy + 0.5, radians(0.0))), 6, 0.335), 0.6, 0.01);
 
   vec3 color = mix(PINK, ORANGE, c);
   // color = GREEN;

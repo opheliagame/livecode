@@ -1,4 +1,4 @@
-#version 430
+#version 120
 #ifdef GL_ES
 precision highp float;
 #endif
@@ -10,9 +10,10 @@ precision highp float;
 uniform vec2 u_resolution;
 uniform float u_time;
 
+
 float atan2(in float y, in float x) {
   bool s = (abs(x) > abs(y));
-  return mix(PI / 2.0 - atan(x, y), atan(y, x), s);
+  return s ? atan(y, x) : PI / 2.0 - atan(x, y);
 }
 
 float pointedArchSDF(vec2 st, vec2 center) {
@@ -75,14 +76,14 @@ vec3 rcolor(float n) {
   return vec3(gnoise(n), gnoise((n) * 10.0), gnoise(sin(n) * 10.0));
 }
 
-float beat[6] = float[](
-    0.0,
-    0.0625,
-    0.125,
-    0.25,
-    0.75,
-    1.0
-);
+float beatAt(int index) {
+  if (index == 0) return 0.0;
+  if (index == 1) return 0.0625;
+  if (index == 2) return 0.125;
+  if (index == 3) return 0.25;
+  if (index == 4) return 0.75;
+  return 1.0;
+}
 
 void main() {
   vec2 st = gl_FragCoord.st / u_resolution.xy;
@@ -103,7 +104,7 @@ void main() {
 
   int oindex = int(mod(floor(t), 6.0));
   int iindex = int(mod(fract(t), float(oindex)));
-  float b = mod(floor(t), float(oindex)) == 0.0 ? beat[oindex] : 0.0;
+  float b = mod(floor(t), float(oindex)) == 0.0 ? beatAt(oindex) : 0.0;
   // float b = 2.0;
 
   float n1 = cnoise(floor(st * 6.0) + t * 0.1) * 2.0 + 5.0;

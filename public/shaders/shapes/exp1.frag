@@ -6,10 +6,10 @@ precision mediump float;
 #define PI 3.1415926538
 #define BLACK vec3(0.0)
 #define WHITE vec3(1.0)
-#define PINK vec3(249/255.0,188/255.0,207/255.0)
-#define BLUE vec3(101/255.0,153/255.0,229/255.0)
-#define YELLOW vec3(248/255.0,233/255.0,8/255.0)
-#define ORANGE vec3(255/255.0, 163/255.0, 51/255.0)
+#define PINK vec3(249.0/255.0,188.0/255.0,207.0/255.0)
+#define BLUE vec3(101.0/255.0,153.0/255.0,229.0/255.0)
+#define YELLOW vec3(248.0/255.0,233.0/255.0,8.0/255.0)
+#define ORANGE vec3(255.0/255.0, 163.0/255.0, 51.0/255.0)
 
 uniform vec2 u_resolution;
 uniform float u_time;
@@ -51,6 +51,7 @@ float parabolaSDF(vec2 st) {
 
   return y - 4.0 * (1.0 - st.x) * st.x;
 }
+
 
 void main() {
   vec2 st = gl_FragCoord.st / u_resolution.xy;

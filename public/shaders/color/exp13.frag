@@ -1,3 +1,4 @@
+#version 120
 #ifdef GL_ES
 precision mediump float;
 #endif
@@ -32,13 +33,14 @@ float makeArch(vec2 st, vec2 tilt, vec2 size, float blur) {
   return outer - inner + outer * inner * 0.5;
 }
 
+
 void main() {
   vec2 st = gl_FragCoord.xy / u_resolution.xy;
   st = ratio(st, u_resolution);
   float t = u_time / 2.0;
 
   vec3 c = LPINK;
-  int n = 7;
+  const int n = 7;
   float s = float(n);
 
   // for(int i = 1; i <= n; i++) {

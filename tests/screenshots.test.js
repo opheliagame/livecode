@@ -49,9 +49,16 @@ test("renders corrected shader syntax", {
       "arches/07.frag",
       "arches/08.frag",
       "arches/09.frag",
+      "color/exp10.frag",
+      "color/exp13.frag",
+      "recreate/tile1.frag",
       "recreate/tile6.frag",
+      "shapes/exp2.frag",
+      "shapes/exp4.frag",
       "soft/grad2.frag",
+      "soft/grad3.frag",
       "shapes/psd3.frag",
+      "soft/mesh gradient/test.frag",
     ]) {
       const result = spawnSync(
         process.execPath,
@@ -65,14 +72,17 @@ test("renders corrected shader syntax", {
   }
 });
 
-test("migrated mesh fragment renders with a matching WebGL 2 vertex shader", async () => {
-  const fragment = fs.readFileSync("public/shaders/soft/mesh/cube.frag", "utf8");
+test("mesh shader pair renders with a matching vertex color", async () => {
+  const fragment = fs.readFileSync("public/shaders/soft/mesh/cube.frag", "utf8")
+    .replace(/^#version 120\s*/m, "");
+  const vertex = fs.readFileSync("public/shaders/soft/mesh/cube.vert", "utf8")
+    .replace(/^#version 120\s*/m, "");
   const browser = await puppeteer.launch({ headless: true });
   try {
     const page = await browser.newPage();
-    const pixel = await page.evaluate((source) => {
-      const gl = document.createElement("canvas").getContext("webgl2");
-      if (!gl) throw new Error("WebGL 2 is unavailable");
+    const pixel = await page.evaluate(({ fragment, vertex }) => {
+      const gl = document.createElement("canvas").getContext("webgl");
+      if (!gl) throw new Error("WebGL is unavailable");
       const compile = (type, text) => {
         const shader = gl.createShader(type);
         gl.shaderSource(shader, text);
@@ -82,29 +92,69 @@ test("migrated mesh fragment renders with a matching WebGL 2 vertex shader", asy
         }
         return shader;
       };
-      const vertex = `#version 300 es
-        out vec3 vColor;
-        void main() {
-          vec2 positions[3] = vec2[3](vec2(-1.0, -1.0), vec2(3.0, -1.0), vec2(-1.0, 3.0));
-          gl_Position = vec4(positions[gl_VertexID], 0.0, 1.0);
-          vColor = vec3(0.2, 0.4, 0.6);
-        }`;
       const program = gl.createProgram();
       gl.attachShader(program, compile(gl.VERTEX_SHADER, vertex));
-      gl.attachShader(program, compile(gl.FRAGMENT_SHADER, source));
+      gl.attachShader(program, compile(gl.FRAGMENT_SHADER, fragment));
       gl.linkProgram(program);
       if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
         throw new Error(gl.getProgramInfoLog(program));
       }
       gl.useProgram(program);
+      const buffer = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+      const position = gl.getAttribLocation(program, "a_position");
+      gl.enableVertexAttribArray(position);
+      gl.vertexAttribPointer(position, 2, gl.FLOAT, false, 0, 0);
+      gl.vertexAttrib4f(gl.getAttribLocation(program, "a_color"), 0.2, 0.4, 0.6, 1.0);
       gl.viewport(0, 0, gl.drawingBufferWidth, gl.drawingBufferHeight);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
       const result = new Uint8Array(4);
       gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, result);
       return [...result];
-    }, fragment);
+    }, { fragment, vertex });
     assert.deepEqual(pixel, [51, 102, 153, 255]);
   } finally {
     await browser.close();
+  }
+});
+
+test("changed shader variants compile in glslViewer", {
+  skip: process.env.GLSLVIEWER_TEST !== "1" && "Set GLSLVIEWER_TEST=1 to run the glslViewer integration test",
+}, () => {
+  const output = fs.mkdtempSync(path.join(os.tmpdir(), "glslviewer-test-"));
+  try {
+    for (const shader of [
+      "arches/06.frag",
+      "arches/07.frag",
+      "arches/08.frag",
+      "arches/09.frag",
+      "color/exp10.frag",
+      "color/exp13.frag",
+      "recreate/tile1.frag",
+      "recreate/tile6.frag",
+      "shapes/exp2.frag",
+      "shapes/exp3.frag",
+      "shapes/exp4.frag",
+      "shapes/psd3.frag",
+      "soft/grad3.frag",
+      "soft/mesh gradient/test.frag",
+      "soft/mesh/cube.frag",
+    ]) {
+      const image = path.join(output, "render.png");
+      if (fs.existsSync(image)) fs.unlinkSync(image);
+      const args = [path.join("public/shaders", shader)];
+      if (shader === "soft/mesh/cube.frag") {
+        args.push("public/shaders/soft/mesh/cube.vert");
+      }
+      args.push("--headless", "--noncurses", "-w", "128", "-h", "72",
+        "-e", "wait,0.2", "-E", `screenshot,${image}`);
+      const result = spawnSync("glslViewer", args, { encoding: "utf8", timeout: 15000 });
+      assert.equal(result.status, 0, `${shader}: ${result.error || result.stderr}`);
+      assert.doesNotMatch(`${result.stdout}\n${result.stderr}`, /error|not found|failed/i, shader);
+      assert.ok(fs.existsSync(image), `${shader}: screenshot was not saved`);
+    }
+  } finally {
+    fs.rmSync(output, { recursive: true, force: true });
   }
 });

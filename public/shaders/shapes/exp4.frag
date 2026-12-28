@@ -25,7 +25,7 @@ float randomSDF(vec2 st) {
   float radius = .2;
 
   // Determine the number of foils
-  int numFoils = 5;
+  const int numFoils = 5;
 
   // Calculate the angle for each foil
   float angleIncrement = radians(360. / float(numFoils * 2));
@@ -37,7 +37,7 @@ float randomSDF(vec2 st) {
   // Create a mask for the arch shape
   float mask = 0.;
   for (int i = 0; i < numFoils; i++) {
-    float angle = float(i) * angleIncrement + angleIncrement / 2;
+    float angle = float(i) * angleIncrement + angleIncrement / 2.0;
     vec2 foilPosition = center + vec2(cos(angle), sin(angle)) * radius;
     float foilDistance = length(st - foilPosition);
     mask = max(mask, smoothstep(.0, .1, radius - foilDistance));
@@ -61,7 +61,7 @@ float arch1(vec2 st) {
   //   float a = radians(i * 90);
   float a = atan(st1.x, st1.y);
 
-  s1 = circleSDF(st, vec2(cos(a), sin(a)) * 0.5 + vec2(0.5)) * 2.0;
+  s1 = circleSDF(st - vec2(cos(a), sin(a)) * 0.5) * 2.0;
   // s1 = circleSDF(st1);
   // s1 = max(s1, c);
   // s1 = opUnion(s1, c);
@@ -71,6 +71,7 @@ float arch1(vec2 st) {
 
   return s1;
 }
+
 
 void main() {
   vec2 st = gl_FragCoord.st / u_resolution.xy;

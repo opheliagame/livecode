@@ -61,7 +61,7 @@ float voronoi(vec2 st, vec2 center, float scale) {
   vec2 i = floor(st);
   vec2 f = fract(st);
 
-  float d = 1;
+  float d = 1.0;
 
   for (int y = -1; y <= 1; y++) {
     for (int x = -1; x <= 1; x++) {
@@ -79,7 +79,7 @@ float voronoi(vec2 st, vec2 center, float scale) {
 
 vec2 getHexUv(vec2 st) {
   vec2 s = vec2(1.0, 1.73);
-  vec4 hexIndex = round(vec4(st, st - vec2(0.5, 1.0)) / s.xyxy);
+  vec4 hexIndex = floor(vec4(st, st - vec2(0.5, 1.0)) / s.xyxy + 0.5);
   vec4 offset = vec4(st - hexIndex.xy * s, st - (hexIndex.zw + 0.5) * s);
   vec4 res = dot(offset.xy, offset.xy) < dot(offset.zw, offset.zw)
     ? vec4(offset.xy, hexIndex.xy) : vec4(offset.zw, hexIndex.zw);
@@ -123,6 +123,7 @@ float aafract(float x) { // --- antialiased fract
   // shortened slope : added downslope near v=1
 }
 
+
 void main() {
   vec2 st = gl_FragCoord.st / u_resolution.xy;
   st = ratio(st, u_resolution);
@@ -131,9 +132,9 @@ void main() {
   st = (st * 4.0);
   vec2 g1 = floor(st);
 
-  st = mod(floor(st.x), 2.0) == 0.0 ? rotate(st, radians(180)) : rotate(st, radians(0));
-  st = mod(floor(st.y), 2.0) + mod(floor(st.x), 2.0) == 0.0 ? rotate(st, radians(-90)) : rotate(st, radians(0));
-  st = mod(floor(st.y), 2.0) + mod(floor(st.x), 2.0) == 2.0 ? rotate(st, radians(-90)) : rotate(st, radians(0));
+  st = mod(floor(st.x), 2.0) == 0.0 ? rotate(st, radians(180.0)) : rotate(st, radians(0.0));
+  st = mod(floor(st.y), 2.0) + mod(floor(st.x), 2.0) == 0.0 ? rotate(st, radians(-90.0)) : rotate(st, radians(0.0));
+  st = mod(floor(st.y), 2.0) + mod(floor(st.x), 2.0) == 2.0 ? rotate(st, radians(-90.0)) : rotate(st, radians(0.0));
   st = fract(st);
   // st = vec2(aafract(st.x), aafract(st.y));
 
@@ -155,8 +156,6 @@ void main() {
 
   // float mod1 = floor(cnoise(g1*0.0+ floor(st*2.0)+t)*2.0+1.0);
 
-  float beats[5] = float[5](0.25, 0.5, 0.66, 0.82, 1.0);
-
   float t1 = t * 120.0 / 60.0 / 4.0;
   float t2 = t * 150.0 / 60.0;
   float beat = mod(floor(t1), 4.0);
@@ -166,7 +165,7 @@ void main() {
 
   float ft = 1.0;
   for (int i = 0; i < 5; i++) {
-    float b = beats[i];
+    float b = i == 0 ? 0.25 : i == 1 ? 0.5 : i == 2 ? 0.66 : i == 3 ? 0.82 : 1.0;
 
     if (fract(t1) > b) {
       continue;
